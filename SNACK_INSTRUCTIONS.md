@@ -1,4 +1,35 @@
-# 🌲 FocusScape - Expo Snack Version
+# 🌲 FocusScape - Mobile App Testing Guide
+
+## 🎨 **NEW: Ultra-Aesthetic Version Available!**
+
+FocusScape has been rebuilt with stunning viral-ready animations! Choose your version:
+
+### 🌟 Option 1: Full Version (Recommended - NEW!)
+**Features beautiful 60fps animations, particles, and smooth transitions!**
+
+**How to Access:**
+1. **On Replit:** Scroll up to see the QR code in the Expo Dev Server output
+2. **Scan with Expo Go app** (download from App Store/Play Store)
+3. ✨ Enjoy the full experience!
+
+**What's New in This Version:**
+- 🎬 **Animated Timer Ring**: Smooth circular progress with mint→lavender gradient
+- 🌱 **Growing Tree**: Watch your tree morph through 5 stages (seed→mature) as you focus
+- 🎊 **Celebration Particles**: 50-particle confetti burst when you complete sessions
+- 🍃 **Floating Leaves**: Ambient particles every 5 minutes
+- 💫 **Smooth Animations**: Spring physics, haptic feedback, pulsing effects
+- 🎨 **Soft Gradients**: Mint green, dusty rose, lavender color palette
+- ✨ **Celebration Modal**: Full-screen trophy animation with XP counter
+
+**Dev Mode Available:**
+- Enable 1-second timer in Settings
+- Adjust XP in `utils/devConfig.ts` (DEV_XP_PER_SECOND)
+- Test all animations instantly!
+
+---
+
+### 📦 Option 2: Simple Snack Version
+**Quick browser-based demo (no installation needed)**
 
 ## Quick Setup (Works on iOS immediately!)
 
