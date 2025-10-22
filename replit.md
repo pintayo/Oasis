@@ -173,6 +173,11 @@ None currently set. Users can customize:
 - Theme selection (unlock by leveling up)
 
 ## Recent Changes
+- **Oct 22, 2025**: Phase 2 Tier 1 Enhancements (In Progress)
+  - **Locked Building Preview Carousel**: Island screen shows upcoming buildings with lock badges, progress bars, and "X levels to go" indicators
+  - **Pure Focus Mode**: Full-screen immersive timer with dark gradient, useKeepAwake to prevent screen locking, live resource preview, exits to Island view
+  - **Celebration Confetti**: 60-particle confetti burst with physics animations, spring-bounce resources, golden flash for level-ups, tap-to-dismiss
+  - Next: Dog companion system, dark mode, premium paywall
 - **Oct 22, 2025**: Phase 1 - 2D SVG Island Progression System
   - Built isometric island view with 8x8 grid and tap-to-place mechanics
   - Implemented resource economy (wood, stone, coins from focus sessions)
