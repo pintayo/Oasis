@@ -20,6 +20,7 @@ export default function SimpleTimerRing({
 }: SimpleTimerRingProps) {
   const animatedProgress = useRef(new Animated.Value(0)).current;
   const pulseAnim = useRef(new Animated.Value(1)).current;
+  const pulseAnimRef = useRef<Animated.CompositeAnimation | null>(null);
 
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
@@ -28,13 +29,13 @@ export default function SimpleTimerRing({
     Animated.timing(animatedProgress, {
       toValue: progress,
       duration: 300,
-      useNativeDriver: true,
+      useNativeDriver: false,
     }).start();
   }, [progress]);
 
   useEffect(() => {
     if (isPulsing) {
-      Animated.loop(
+      pulseAnimRef.current = Animated.loop(
         Animated.sequence([
           Animated.timing(pulseAnim, {
             toValue: 1.05,
@@ -47,8 +48,12 @@ export default function SimpleTimerRing({
             useNativeDriver: true,
           }),
         ])
-      ).start();
+      );
+      pulseAnimRef.current.start();
     } else {
+      if (pulseAnimRef.current) {
+        pulseAnimRef.current.stop();
+      }
       pulseAnim.setValue(1);
     }
   }, [isPulsing]);

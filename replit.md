@@ -4,10 +4,10 @@
 FocusScape is a gamified productivity timer mobile app that combines Pomodoro-style focus sessions with RPG-style progression mechanics. Users earn XP for focused time, level up, unlock themes, and watch their virtual world evolve.
 
 ## Tech Stack
-- **Framework**: React Native with Expo SDK 51 (stable)
+- **Framework**: React Native with Expo SDK 54 (Expo Go compatible)
 - **Navigation**: Expo Router (file-based routing with tabs)
 - **State Management**: Zustand
-- **Animations**: React Native Reanimated, Expo Linear Gradient, Expo Haptics
+- **Animations**: React Native Animated API, Expo Linear Gradient, Expo Haptics
 - **Backend**: Supabase (PostgreSQL with authentication)
 - **Local Storage**: AsyncStorage for offline functionality
 - **Notifications**: Expo Notifications (basic setup for future reminders)
@@ -23,10 +23,10 @@ app/
 │   └── _layout.tsx  # Tab navigation layout
 ├── _layout.tsx      # Root layout with notifications
 components/
-├── Timer.tsx        # Main timer component with controls
-├── World.tsx        # Visual world evolution (trees, buildings, mountains)
-├── LevelUpModal.tsx # Celebration modal on level up
-└── XPGainAnimation.tsx # XP gain floating animation
+├── SimpleTimerRing.tsx  # Timer ring with gradient progress (React Native Animated)
+├── SimpleTree.tsx       # Tree growth stages with opacity animations
+├── SimpleButton.tsx     # Pressable button with scale animation
+└── SimpleCelebration.tsx # Celebration modal with fade and auto-dismiss
 store/
 └── useStore.ts      # Zustand global state (user, progress, timer)
 utils/
@@ -154,15 +154,16 @@ None currently set. Users can customize:
 - Theme selection (unlock by leveling up)
 
 ## Recent Changes
-- **Oct 22, 2025**: Ultra-aesthetic rebuild with viral-ready animations
-  - Complete redesign with soft gradients (mint, dusty rose, lavender palette)
-  - Built 8 new animation components (AnimatedTimerRing, TreeAnimation, CelebrationParticles, etc.)
-  - All animations use Reanimated V3 with 60fps GPU acceleration
-  - Particle effects system with physics simulation
-  - Spring animations with haptic feedback
-  - Celebration modal with auto-dismiss
-  - Using Expo SDK 51 for maximum stability with Reanimated 3.x animations
-  - SDK 54 tested but reverted due to worklets compatibility issues in Expo Go
+- **Oct 22, 2025**: Simplified Expo Go SDK 54 Compatible Version
+  - Upgraded to Expo SDK 54 for iOS Expo Go compatibility
+  - Replaced Reanimated with React Native Animated API
+  - Built 4 simplified components (SimpleTimerRing, SimpleTree, SimpleButton, SimpleCelebration)
+  - Timer ring with gradient progress and pulse animation (JS-based, no native driver for strokeDashoffset)
+  - Tree growth stages with opacity transitions (5 stages from seedling to full tree)
+  - Button press animations with haptic feedback
+  - Celebration modal with auto-dismiss after 3 seconds
+  - All aesthetic design preserved (soft gradients, mint/lavender/dusty rose palette)
+  - Works perfectly in Expo Go on iOS and Android
 - **Oct 22, 2025**: Initial MVP implementation
   - Complete Pomodoro timer with XP/level system
   - Visual world evolution with trees and buildings
