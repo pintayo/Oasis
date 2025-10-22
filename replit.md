@@ -4,7 +4,7 @@
 FocusScape is a gamified productivity timer mobile app that combines Pomodoro-style focus sessions with RPG-style progression mechanics. Users earn XP for focused time, level up, unlock themes, and watch their virtual world evolve.
 
 ## Tech Stack
-- **Framework**: React Native with Expo SDK 51
+- **Framework**: React Native with Expo SDK 54
 - **Navigation**: Expo Router (file-based routing with tabs)
 - **State Management**: Zustand
 - **Animations**: React Native Reanimated, Expo Linear Gradient, Expo Haptics
@@ -154,6 +154,14 @@ None currently set. Users can customize:
 - Theme selection (unlock by leveling up)
 
 ## Recent Changes
+- **Oct 22, 2025**: Ultra-aesthetic rebuild with viral-ready animations
+  - Complete redesign with soft gradients (mint, dusty rose, lavender palette)
+  - Built 8 new animation components (AnimatedTimerRing, TreeAnimation, CelebrationParticles, etc.)
+  - All animations use Reanimated V3 with 60fps GPU acceleration
+  - Particle effects system with physics simulation
+  - Spring animations with haptic feedback
+  - Celebration modal with auto-dismiss
+  - Upgraded to Expo SDK 54 for compatibility with latest Expo Go
 - **Oct 22, 2025**: Initial MVP implementation
   - Complete Pomodoro timer with XP/level system
   - Visual world evolution with trees and buildings
