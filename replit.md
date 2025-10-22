@@ -1,7 +1,7 @@
-# FocusScape - React Native Expo Mobile App
+# Oasis - Study Partner
 
 ## Project Overview
-FocusScape is a gamified productivity timer mobile app that combines Pomodoro-style focus sessions with RPG-style progression mechanics. Users earn XP for focused time, level up, unlock themes, and watch their virtual world evolve.
+**Oasis - Study Partner** is a gamified productivity timer mobile app that combines Pomodoro-style focus sessions with RPG-style progression mechanics. Users earn XP for focused time, level up, unlock themes, and grow their beautiful oasis world.
 
 ## Tech Stack
 - **Framework**: React Native with Expo SDK 54 (Expo Go compatible)
@@ -187,12 +187,25 @@ Users can customize:
 - Dark mode preference (System, Light, or Dark)
 
 ## Recent Changes
-- **Oct 22, 2025**: Phase 2 Tier 1 Enhancements (5/6 Complete)
-  - ✅ **Locked Building Preview Carousel**: Island screen shows upcoming buildings with lock badges, progress bars, and "X levels to go" indicators
-  - ✅ **Pure Focus Mode**: Full-screen immersive timer with dark gradient, useKeepAwake to prevent screen locking, live resource preview, exits to Island view
-  - ✅ **Celebration Confetti**: 60-particle confetti burst with physics animations, spring-bounce resources, golden flash for level-ups, tap-to-dismiss
-  - ✅ **Dark Mode Support**: System detection with useColorScheme(), manual toggle (System/Light/Dark), dark palette (#1A1F2E background, #FFFFFF text, #5FD3D3 accents), AsyncStorage persistence, complete UI theming in Settings
-  - Next: Dog companion system (Level 25 unlock), premium paywall with RevenueCat
+- **Oct 22, 2025**: **Oasis Rebrand + Phase 1 Celebration Animations** 🎊
+  - ✅ **Rebranded to "Oasis - Study Partner"**: App name, tagline, all UI text updated
+  - ✅ **Turquoise Color Palette**: Primary #5FD3D3 (turquoise), Secondary #C4E8E1 (sage), Accent #F0C8C8 (dusty rose)
+  - ✅ **10-Second Celebration Sequence**: 
+    - 80-particle confetti burst (turquoise + rose colors)
+    - Large resource text (32pt) with white glow and spring bounce
+    - Level-up gold flash animation
+    - Building unlock badge display
+    - Oasis glow effect at 3s
+    - Auto-transition to Oasis view after 5s
+  - ✅ **Dark Mode**: Complete turquoise theming across all screens (Timer, Oasis, Progress, Settings)
+  - ✅ **"Your Oasis"**: Updated all "island" references to "oasis" for cohesive branding
+  - **Phase 2 (Coming Soon)**: 3D Babylon.js island (pending retention data validation)
+
+- **Oct 22, 2025**: Phase 2 Tier 1 Enhancements (Completed)
+  - ✅ **Locked Building Preview Carousel**: Oasis screen shows upcoming buildings with lock badges, progress bars, and "X levels to go" indicators
+  - ✅ **Pure Focus Mode**: Full-screen immersive timer with dark gradient, useKeepAwake to prevent screen locking, live resource preview, exits to Oasis view
+  - ✅ **Celebration Confetti**: Enhanced to 80-particle confetti burst with physics animations, spring-bounce resources, golden flash for level-ups, tap-to-dismiss
+  - ✅ **Dark Mode Support**: System detection with useColorScheme(), manual toggle (System/Light/Dark), dark palette (#1A1F2E background, #FFFFFF text, #5FD3D3 accents), AsyncStorage persistence, complete UI theming across all screens
 - **Oct 22, 2025**: Phase 1 - 2D SVG Island Progression System
   - Built isometric island view with 8x8 grid and tap-to-place mechanics
   - Implemented resource economy (wood, stone, coins from focus sessions)
@@ -232,18 +245,42 @@ Users can customize:
 
 3. **Zustand Over Redux**: Simpler API, less boilerplate, perfect for this size app.
 
-4. **SVG for World Visualization**: Scalable, performant, easy to animate, theme-compatible.
+4. **SVG for World Visualization**: Scalable, performant, easy to animate, theme-compatible (2D for Phase 1).
 
 5. **AsyncStorage for Persistence**: Standard React Native solution, works on all platforms.
 
 6. **Premium Placeholder**: Basic free/premium structure ready for RevenueCat integration later.
 
-## Next Steps (Future Enhancements)
+7. **Hybrid Approach**: Phase 1 with 2D SVG + celebration animations, Phase 2 with 3D Babylon.js after validating retention.
+
+## Roadmap
+
+### **Phase 1: Celebration Animations + Rebrand** (Complete ✅)
+- Rebrand to "Oasis - Study Partner"
+- Turquoise color palette (#5FD3D3 primary)
+- 10-second celebration sequence with confetti, resource bounce, level-up flash, building unlocks
+- Auto-transition to Oasis view
+- Dark mode support across all screens
+- **Timeline**: Week of Oct 22, 2025
+- **Goal**: Launch to App Store for user testing
+
+### **Phase 2: 3D Island with Babylon.js** (Pending Validation)
+- Replace 2D SVG island with 3D Babylon.js scene
+- Animated 3D tree growth (5 stages)
+- Low-poly GLB/GLTF building models
+- Isometric camera with smooth panning
+- Requires custom dev client (eas build)
+- **Decision Point**: If D7 retention > 35%, build 3D. Otherwise, optimize 2D fundamentals.
+- **Timeline**: Mid-November 2025 (after 1-2 weeks of user data)
+
+### **Future Enhancements** (Post-Launch)
 - RevenueCat subscription integration
 - Expo push notifications for streak reminders
+- Celebration audio (expo-av)
 - AI encouragement messages (OpenAI integration)
 - Session history and statistics charts
 - Social features (leaderboards, share progress)
-- Sound effects and enhanced haptics
 - More themes and world stages (20+ levels)
 - Weekly/monthly challenges
+- Dog companion system (Level 25 unlock)
+- Horse companion system (Level 40 unlock)
