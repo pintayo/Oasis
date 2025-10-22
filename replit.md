@@ -31,12 +31,14 @@ components/
 ├── IsometricIsland.tsx  # SVG isometric island grid with tap-to-place
 └── BuildingSprite.tsx   # SVG sprites for 7 building types
 store/
-└── useStore.ts      # Zustand global state (user, progress, timer, island)
+└── useStore.ts      # Zustand global state (user, progress, timer, island, dark mode)
 utils/
 ├── xpSystem.ts      # XP calculation and level progression logic
 ├── streakSystem.ts  # Daily streak tracking logic
 ├── themes.ts        # Theme definitions and unlock logic
 ├── buildings.ts     # Building definitions, costs, unlock levels
+├── designSystem.ts  # Light and dark color palettes with getColors()
+├── useDarkMode.ts   # Custom hook for dark mode detection
 └── supabase.ts      # Supabase client and API functions
 types/
 └── index.ts         # TypeScript type definitions (includes island types)
@@ -100,6 +102,14 @@ types/
 - Premium: All levels, all themes, AI messages placeholder
 - Premium badge shown in Settings and theme cards
 
+### 8. Dark Mode Support
+- **System detection**: Uses `useColorScheme()` to automatically detect device theme
+- **Manual control**: Three-button toggle in Settings (System, Light, Dark)
+- **Dark palette**: Dark background (#1A1F2E → #16213E), white text (#FFFFFF), neon mint accents (#5FD3D3)
+- **Persistent preference**: Dark mode choice saved to AsyncStorage and loaded on app start
+- **Complete UI theming**: All Settings screen elements (cards, buttons, text, inputs) adapt to dark mode
+- **useDarkMode hook**: Custom hook that respects manual preference over system setting
+
 ## State Management
 
 ### Zustand Store (`useStore.ts`)
@@ -107,12 +117,14 @@ types/
 - `progress`: Total XP, level, unlocked themes, premium status
 - `timerState`: Duration, time remaining, running/paused status
 - `selectedTheme`: Current theme ID
+- `darkModePreference`: Dark mode setting ('system' | 'light' | 'dark')
 - `island`: Resources (wood/stone/coins), placed buildings, unlocked buildings, companions
 - `completeSession()`: Awards XP + resources, updates level, unlocks buildings, updates streak
 - `placeBuilding()`: Deducts resources and places building on island grid
 - `interactWithCompanion()`: Increases companion happiness (dog, horse)
-- `loadLocalData()`: Restores state from AsyncStorage (includes island)
-- `saveLocalData()`: Persists state to AsyncStorage (includes island)
+- `setDarkModePreference()`: Updates dark mode preference and saves to AsyncStorage
+- `loadLocalData()`: Restores state from AsyncStorage (includes island and dark mode)
+- `saveLocalData()`: Persists state to AsyncStorage (includes island and dark mode)
 
 ## Supabase Integration (Optional)
 
@@ -168,16 +180,18 @@ export const DEV_XP_PER_SECOND = 100; // XP earned per 1-second session
 **Turn Off Dev Mode:** Set `DEV_MODE = false` to hide 1-second timer
 
 ## User Preferences
-None currently set. Users can customize:
+Users can customize:
 - Timer duration (15/25/45/60 minutes)
 - Theme selection (unlock by leveling up)
+- Dark mode preference (System, Light, or Dark)
 
 ## Recent Changes
-- **Oct 22, 2025**: Phase 2 Tier 1 Enhancements (In Progress)
-  - **Locked Building Preview Carousel**: Island screen shows upcoming buildings with lock badges, progress bars, and "X levels to go" indicators
-  - **Pure Focus Mode**: Full-screen immersive timer with dark gradient, useKeepAwake to prevent screen locking, live resource preview, exits to Island view
-  - **Celebration Confetti**: 60-particle confetti burst with physics animations, spring-bounce resources, golden flash for level-ups, tap-to-dismiss
-  - Next: Dog companion system, dark mode, premium paywall
+- **Oct 22, 2025**: Phase 2 Tier 1 Enhancements (5/6 Complete)
+  - ✅ **Locked Building Preview Carousel**: Island screen shows upcoming buildings with lock badges, progress bars, and "X levels to go" indicators
+  - ✅ **Pure Focus Mode**: Full-screen immersive timer with dark gradient, useKeepAwake to prevent screen locking, live resource preview, exits to Island view
+  - ✅ **Celebration Confetti**: 60-particle confetti burst with physics animations, spring-bounce resources, golden flash for level-ups, tap-to-dismiss
+  - ✅ **Dark Mode Support**: System detection with useColorScheme(), manual toggle (System/Light/Dark), dark palette (#1A1F2E background, #FFFFFF text, #5FD3D3 accents), AsyncStorage persistence, complete UI theming in Settings
+  - Next: Dog companion system (Level 25 unlock), premium paywall with RevenueCat
 - **Oct 22, 2025**: Phase 1 - 2D SVG Island Progression System
   - Built isometric island view with 8x8 grid and tap-to-place mechanics
   - Implemented resource economy (wood, stone, coins from focus sessions)
