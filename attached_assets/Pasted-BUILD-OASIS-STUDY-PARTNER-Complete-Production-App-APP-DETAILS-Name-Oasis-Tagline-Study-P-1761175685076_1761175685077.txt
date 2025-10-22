@@ -1,0 +1,140 @@
+BUILD OASIS - STUDY PARTNER: Complete Production App
+
+APP DETAILS:
+  Name: Oasis
+  Tagline: "Study Partner"
+  Full Title: Oasis - Study Partner
+  Category: Productivity / Education
+  Tagline: "Your Beautiful Study Companion That Grows With You"
+
+PRIORITIES (IN ORDER):
+
+═══════════════════════════════════════════════════════════════
+
+1. CELEBRATION ANIMATIONS (CRITICAL - Most Important)
+   
+   When timer hits 00:00, play 10-second celebration sequence:
+   
+   [0ms] Haptic vibration + celebration chime sound
+   [100ms] Confetti burst (80 particles, turquoise + dusty rose)
+   [300ms] "+100 Wood +50 Stone +20 Coins" bounces in (big, turquoise)
+   [1000ms] Level up animation if applicable (gold flash, counter)
+   [1500ms] 3D tree grows to next stage (branches extend, 1.5s)
+   [2000ms] Building unlock modal if applicable
+   [3000ms] Island glows briefly (white, 1s)
+   [5000ms] Auto-transition to island view
+   
+   Libraries: Reanimated V3 (animations), React Native Sound (audio)
+   Performance: 60fps, all on native thread
+   
+   CODE REFERENCE:
+   - Use Reanimated.spring() for bouncy text
+   - Use Animated.timing() for smooth animations
+   - Babylon.js for 3D tree morphing
+   
+   RESULT: Users feel REWARDED after each session (retention hook)
+
+2. 3D ISLAND (BABYLON.JS)
+   
+   Setup:
+   - Install babylon.js
+   - Create IslandView3D.tsx component
+   - Initialize scene with isometric camera (45-degree angle)
+   - Soft lighting (hemisphere + ambient)
+   
+   Models to load (download from Quaternius.com):
+   - Trees (5 growth stages)
+   - Campfire, Tent, House, Farm, Well, Bridge, Lighthouse
+   - Dog (animated), Horse (animated)
+   - Terrain/ground
+   
+   Format: GLB/GLTF, low-poly style (Stardew Valley aesthetic)
+   
+   Grid placement: Island divided into cells, models snap to grid
+   Performance: LOD system, culling, 30fps minimum
+   Total app size: Keep < 15MB
+
+3. TREE GROWTH ANIMATION
+   
+   On timer completion:
+   - Tree model smoothly morphs to next stage
+   - Branches extend organically
+   - Leaves fill in gradually
+   - Duration: 1.5 seconds (smooth easing curve)
+   - Camera pans slightly toward tree
+   - Tree glows white (0.5s)
+   
+   Integration: Called during celebration sequence
+
+4. BEAUTIFUL COLORS + REBRAND
+   
+   Replace everywhere:
+   - App name: "FocusScape" → "Oasis"
+   - Theme: Green → Turquoise
+   
+   Light mode:
+     Primary: #5FD3D3 (turquoise)
+     Secondary: #C4E8E1 (sage)
+     Accent: #F0C8C8 (dusty rose)
+     Background: #F5F5F0 (white)
+     Text: #2C3E50 (navy)
+   
+   Dark mode:
+     Primary: #5FD3D3 (neon turquoise)
+     Background: #1A1F2E (deep navy)
+     Text: #FFFFFF (white)
+   
+   Update: Timer ring, buttons, progress bar, confetti, all UI
+
+5. PEACEFUL TIMER (FOCUS MODE)
+   
+   When user starts timer:
+   - Minimal header: "Oasis - Study Partner | Level 17"
+   - HUGE timer: "25:00" (white, centered)
+   - Breathing ring (turquoise, gentle pulse animation)
+   - Faded island background (30% opacity, desaturated)
+   - Resource counter: "+120 wood earned" (live)
+   - [PAUSE] button (small, bottom)
+   
+   Feedback:
+   - Every 5 min: Soft notification "5 min in, great focus! 🌱"
+   - At 1 min: Breathing speeds up (urgency)
+   - Optional: Ambient sounds (forest/birds, toggle in settings)
+   
+   Why: Not distracting, connected to oasis, calming design
+
+6. FINAL POLISH + TESTING
+   
+   Checklist:
+   ✅ All animations 60fps (test on iPhone 11+)
+   ✅ No crashes or memory leaks
+   ✅ Celebrations feel REWARDING
+   ✅ Focus Mode feels PEACEFUL
+   ✅ 3D models render smoothly
+   ✅ Colors consistent (light + dark mode)
+   ✅ Text readable, icons polished
+   ✅ App size < 15MB
+   ✅ Performance stable
+   
+   Ask 5 friends to test, collect feedback
+
+═══════════════════════════════════════════════════════════════
+
+BUILD ORDER (DO IN THIS SEQUENCE):
+  Days 1-2: Celebration animations (core dopamine)
+  Days 3-4: 3D Babylon.js + model loading
+  Days 4-5: Tree growth + building animations
+  Days 5-6: Colors, rebrand, Focus Mode
+  Days 6-7: Polish + optimization
+  Day 8: Final testing
+
+TARGET: App ready to submit to App Store by Day 8
+
+PERFORMANCE TARGETS:
+  - 30fps minimum on iPhone 11+
+  - App size: < 15MB
+  - Load time: < 2 seconds
+  - Memory: Stable (no leaks)
+  - Battery: Reasonable usage
+
+This is your LAUNCH-READY app.
