@@ -1,4 +1,4 @@
-export const colors = {
+const lightColors = {
   bg: '#F5F5F0',
   bgAccent: '#E8F0E8',
   primary: '#C4E8E1',
@@ -14,14 +14,29 @@ export const colors = {
     timer: ['#C4E8E1', '#E6D9F0'],
     levelBar: ['#C4E8E1', '#E6D9F0'],
   },
+};
+
+const darkColors = {
+  bg: '#1A1F2E',
+  bgAccent: '#16213E',
+  primary: '#5FD3D3',
+  accent: '#F0C8C8',
+  text: '#FFFFFF',
+  dark: '#0D1117',
+  neon: '#5FD3D3',
+  lavender: '#B99EDB',
+  white: '#FFFFFF',
   
-  darkMode: {
-    bg: '#1A1F2E',
-    text: '#F5F5F0',
-    primary: '#5FD3D3',
-    accent: '#F0C8C8',
+  gradient: {
+    background: ['#1A1F2E', '#16213E'],
+    timer: ['#5FD3D3', '#B99EDB'],
+    levelBar: ['#5FD3D3', '#B99EDB'],
   },
 };
+
+export const colors = lightColors;
+
+export const getColors = (isDark: boolean) => isDark ? darkColors : lightColors;
 
 export const typography = {
   display: {

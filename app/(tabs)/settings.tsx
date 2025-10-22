@@ -4,11 +4,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '../../store/useStore';
 import { getThemeById, getAvailableThemes, THEMES } from '../../utils/themes';
+import { useDarkMode } from '../../utils/useDarkMode';
+import { getColors } from '../../utils/designSystem';
 import * as Haptics from 'expo-haptics';
 import { DEV_MODE, DEV_XP_PER_SECOND } from '../../utils/devConfig';
 
 export default function SettingsScreen() {
-  const { progress, selectedTheme, setSelectedTheme, updateTimerState, timerState, loadLocalData } = useStore();
+  const { progress, selectedTheme, setSelectedTheme, updateTimerState, timerState, loadLocalData, darkModePreference, setDarkModePreference } = useStore();
+  const isDark = useDarkMode();
+  const colors = getColors(isDark);
   const theme = getThemeById(selectedTheme);
   const [customDuration, setCustomDuration] = useState('25');
 
@@ -36,13 +40,71 @@ export default function SettingsScreen() {
     });
   };
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={[styles.title, { color: theme.colors.accent }]}>Settings</Text>
+  const handleDarkModeChange = async (mode: 'system' | 'light' | 'dark') => {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setDarkModePreference(mode);
+  };
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
-          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: isDark ? colors.bg : theme.colors.background }]}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <Text style={[styles.title, { color: isDark ? colors.text : theme.colors.accent }]}>Settings</Text>
+
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
+          <Text style={[styles.cardTitle, { color: isDark ? colors.text : theme.colors.accent }]}>
+            Appearance
+          </Text>
+          <Text style={[styles.subtitle, { color: isDark ? 'rgba(255, 255, 255, 0.6)' : '#666' }]}>
+            Choose your preferred theme
+          </Text>
+          
+          <View style={styles.darkModeOptions}>
+            {[
+              { id: 'system', label: 'System', icon: 'phone-portrait-outline' },
+              { id: 'light', label: 'Light', icon: 'sunny-outline' },
+              { id: 'dark', label: 'Dark', icon: 'moon-outline' },
+            ].map((option) => (
+              <TouchableOpacity
+                key={option.id}
+                style={[
+                  styles.darkModeButton,
+                  {
+                    backgroundColor: darkModePreference === option.id
+                      ? colors.primary
+                      : isDark ? colors.bg : theme.colors.background,
+                    borderColor: darkModePreference === option.id
+                      ? colors.primary
+                      : isDark ? 'rgba(255, 255, 255, 0.1)' : '#E0E0E0',
+                  }
+                ]}
+                onPress={() => handleDarkModeChange(option.id as 'system' | 'light' | 'dark')}
+              >
+                <Ionicons
+                  name={option.icon as any}
+                  size={24}
+                  color={darkModePreference === option.id
+                    ? '#fff'
+                    : isDark ? colors.text : theme.colors.accent}
+                />
+                <Text
+                  style={[
+                    styles.darkModeLabel,
+                    {
+                      color: darkModePreference === option.id
+                        ? '#fff'
+                        : isDark ? colors.text : theme.colors.accent,
+                    }
+                  ]}
+                >
+                  {option.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
+          <Text style={[styles.cardTitle, { color: isDark ? colors.text : theme.colors.accent }]}>
             Timer Duration {DEV_MODE && '🔧'}
           </Text>
           {DEV_MODE && (
@@ -52,14 +114,18 @@ export default function SettingsScreen() {
           )}
           <View style={styles.durationContainer}>
             <TextInput
-              style={[styles.input, { borderColor: theme.colors.secondary, color: theme.colors.accent }]}
+              style={[styles.input, { 
+                borderColor: isDark ? colors.primary : theme.colors.secondary, 
+                color: isDark ? colors.text : theme.colors.accent,
+                backgroundColor: isDark ? colors.bg : '#fff',
+              }]}
               value={customDuration}
               onChangeText={handleDurationChange}
               keyboardType="numeric"
               placeholder="25"
-              placeholderTextColor="#999"
+              placeholderTextColor={isDark ? 'rgba(255, 255, 255, 0.4)' : '#999'}
             />
-            <Text style={[styles.durationLabel, { color: theme.colors.accent }]}>minutes</Text>
+            <Text style={[styles.durationLabel, { color: isDark ? colors.text : theme.colors.accent }]}>minutes</Text>
           </View>
           
           <View style={styles.presetButtons}>
@@ -71,7 +137,7 @@ export default function SettingsScreen() {
                   { 
                     backgroundColor: timerState.duration === 1
                       ? '#FF6B00'
-                      : theme.colors.background 
+                      : isDark ? colors.bg : theme.colors.background 
                   }
                 ]}
                 onPress={() => {
@@ -88,7 +154,7 @@ export default function SettingsScreen() {
                     { 
                       color: timerState.duration === 1
                         ? '#fff' 
-                        : theme.colors.accent 
+                        : isDark ? colors.text : theme.colors.accent 
                     }
                   ]}
                 >
@@ -103,8 +169,10 @@ export default function SettingsScreen() {
                   styles.presetButton,
                   { 
                     backgroundColor: parseInt(customDuration) === duration 
-                      ? theme.colors.primary 
-                      : theme.colors.background 
+                      ? (isDark ? colors.primary : theme.colors.primary)
+                      : (isDark ? colors.bg : theme.colors.background),
+                    borderWidth: isDark ? 1 : 0,
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
                   }
                 ]}
                 onPress={() => handleDurationChange(duration.toString())}
@@ -115,7 +183,7 @@ export default function SettingsScreen() {
                     { 
                       color: parseInt(customDuration) === duration 
                         ? '#fff' 
-                        : theme.colors.accent 
+                        : isDark ? colors.text : theme.colors.accent 
                     }
                   ]}
                 >
@@ -126,9 +194,9 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
-          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>Themes</Text>
-          <Text style={[styles.subtitle, { color: '#666' }]}>
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
+          <Text style={[styles.cardTitle, { color: isDark ? colors.text : theme.colors.accent }]}>Themes</Text>
+          <Text style={[styles.subtitle, { color: isDark ? 'rgba(255, 255, 255, 0.6)' : '#666' }]}>
             Unlock more themes as you level up
           </Text>
           
@@ -178,22 +246,22 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
-          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>Account</Text>
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
+          <Text style={[styles.cardTitle, { color: isDark ? colors.text : theme.colors.accent }]}>Account</Text>
           <TouchableOpacity style={styles.settingRow}>
-            <Ionicons name="person-outline" size={24} color={theme.colors.accent} />
-            <Text style={[styles.settingText, { color: theme.colors.accent }]}>
+            <Ionicons name="person-outline" size={24} color={isDark ? colors.text : theme.colors.accent} />
+            <Text style={[styles.settingText, { color: isDark ? colors.text : theme.colors.accent }]}>
               {progress?.isPremium ? 'Premium Account' : 'Free Account'}
             </Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.settingRow}>
-            <Ionicons name="notifications-outline" size={24} color={theme.colors.accent} />
-            <Text style={[styles.settingText, { color: theme.colors.accent }]}>Notifications</Text>
+            <Ionicons name="notifications-outline" size={24} color={isDark ? colors.text : theme.colors.accent} />
+            <Text style={[styles.settingText, { color: isDark ? colors.text : theme.colors.accent }]}>Notifications</Text>
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.version}>FocusScape v1.0.0</Text>
+        <Text style={[styles.version, { color: isDark ? 'rgba(255, 255, 255, 0.4)' : '#999' }]}>FocusScape v1.0.0</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -334,9 +402,25 @@ const styles = StyleSheet.create({
   },
   version: {
     textAlign: 'center',
-    color: '#999',
     fontSize: 12,
     marginTop: 20,
     marginBottom: 40,
+  },
+  darkModeOptions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  darkModeButton: {
+    flex: 1,
+    paddingVertical: 16,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    gap: 8,
+  },
+  darkModeLabel: {
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

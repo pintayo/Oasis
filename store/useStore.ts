@@ -12,12 +12,14 @@ interface AppState {
   selectedTheme: string;
   isOfflineMode: boolean;
   island: IslandState;
+  darkModePreference: 'system' | 'light' | 'dark';
   
   setUser: (user: User | null) => void;
   setProgress: (progress: UserProgress) => void;
   updateTimerState: (state: Partial<TimerState>) => void;
   decrementTimer: () => void;
   setSelectedTheme: (themeId: string) => void;
+  setDarkModePreference: (preference: 'system' | 'light' | 'dark') => void;
   
   completeSession: (durationMinutes: number) => Promise<{
     xpEarned: number;
@@ -61,6 +63,7 @@ export const useStore = create<AppState>((set, get) => ({
   selectedTheme: 'default',
   isOfflineMode: true,
   island: DEFAULT_ISLAND_STATE,
+  darkModePreference: 'system',
   
   setUser: (user) => set({ user }),
   
@@ -80,6 +83,11 @@ export const useStore = create<AppState>((set, get) => ({
   setSelectedTheme: async (themeId) => {
     set({ selectedTheme: themeId });
     await AsyncStorage.setItem('selectedTheme', themeId);
+  },
+
+  setDarkModePreference: async (preference) => {
+    set({ darkModePreference: preference });
+    await AsyncStorage.setItem('darkModePreference', preference);
   },
   
   completeSession: async (durationMinutes) => {
@@ -224,11 +232,12 @@ export const useStore = create<AppState>((set, get) => ({
   
   loadLocalData: async () => {
     try {
-      const [userJson, progressJson, themeId, islandJson] = await Promise.all([
+      const [userJson, progressJson, themeId, islandJson, darkModePref] = await Promise.all([
         AsyncStorage.getItem('user'),
         AsyncStorage.getItem('progress'),
         AsyncStorage.getItem('selectedTheme'),
         AsyncStorage.getItem('island'),
+        AsyncStorage.getItem('darkModePreference'),
       ]);
       
       if (userJson) {
@@ -264,6 +273,10 @@ export const useStore = create<AppState>((set, get) => ({
       
       if (themeId) {
         set({ selectedTheme: themeId });
+      }
+
+      if (darkModePref && ['system', 'light', 'dark'].includes(darkModePref)) {
+        set({ darkModePreference: darkModePref as 'system' | 'light' | 'dark' });
       }
       
       if (islandJson) {
