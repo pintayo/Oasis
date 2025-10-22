@@ -123,6 +123,31 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 3. Scan QR code with Expo Go app (iOS/Android)
 4. App loads in offline mode by default
 
+## Dev Mode (Testing & Development)
+
+The app includes a dev mode for easy testing of XP and level progression:
+
+**Configuration:** `utils/devConfig.ts`
+```typescript
+export const DEV_MODE = true; // Toggle dev features
+export const DEV_XP_PER_SECOND = 100; // XP earned per 1-second session
+```
+
+**Features:**
+- **1-second timer** appears in Settings when `DEV_MODE = true`
+- Instantly test level progression without waiting
+- Adjustable XP rewards via `DEV_XP_PER_SECOND` variable
+- Visual indicator (🔧) shows when dev mode is active
+
+**Usage:**
+1. Set `DEV_MODE = true` in `utils/devConfig.ts`
+2. Adjust `DEV_XP_PER_SECOND` to desired XP amount (100 = 1 level, 1000 = 10 levels)
+3. Go to Settings → Select "1s" timer
+4. Press Start → Instant XP/level up!
+5. Test themes, world evolution, buildings at any level
+
+**Turn Off Dev Mode:** Set `DEV_MODE = false` to hide 1-second timer
+
 ## User Preferences
 None currently set. Users can customize:
 - Timer duration (15/25/45/60 minutes)
@@ -138,6 +163,7 @@ None currently set. Users can customize:
   - Tab navigation with Timer, Progress, Settings
   - Supabase integration structure (optional)
   - README with comprehensive setup instructions
+  - **Dev Mode**: 1-second timer for rapid testing with adjustable XP rewards
 
 ## Architecture Decisions
 

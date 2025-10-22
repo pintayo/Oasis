@@ -65,13 +65,14 @@ export const useStore = create<AppState>((set, get) => ({
   },
   
   completeSession: async (durationMinutes) => {
-    const { progress, user } = get();
+    const { progress, user, timerState } = get();
     
     if (!progress) {
       return { xpEarned: 0, leveledUp: false, newLevel: 1, streakIncremented: false };
     }
     
-    const xpEarned = calculateXP(durationMinutes);
+    const isDev1SecTimer = timerState.duration === 1;
+    const xpEarned = calculateXP(durationMinutes, isDev1SecTimer);
     const oldXP = progress.totalXP;
     const newXP = oldXP + xpEarned;
     const leveledUp = didLevelUp(oldXP, newXP);

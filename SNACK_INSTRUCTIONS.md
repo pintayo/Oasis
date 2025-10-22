@@ -26,6 +26,13 @@ import Svg, { Circle, Rect, Path } from 'react-native-svg';
 
 const { width, height } = Dimensions.get('window');
 
+// 🔧 DEV MODE - Set to true for testing
+const DEV_MODE = true;
+
+// 🎯 XP FOR 1-SECOND TIMER (easy testing)
+// Adjust this value to give yourself any amount of XP for 1-second sessions
+const DEV_XP_PER_SECOND = 100; // Default: 100 XP per 1-second session (instant level up!)
+
 export default function App() {
   // State
   const [duration, setDuration] = useState(25 * 60); // 25 minutes in seconds
@@ -69,8 +76,18 @@ export default function App() {
   }, [isRunning, timeRemaining]);
 
   const completeSession = () => {
-    const minutesCompleted = Math.floor((duration - timeRemaining) / 60);
-    const xpEarned = minutesCompleted * 10;
+    const secondsCompleted = duration - timeRemaining;
+    let xpEarned;
+
+    // Dev mode: Use special XP calculation for 1-second timer
+    if (DEV_MODE && duration === 1) {
+      xpEarned = DEV_XP_PER_SECOND;
+    } else {
+      // Normal mode: 10 XP per minute
+      const minutesCompleted = Math.floor(secondsCompleted / 60);
+      xpEarned = minutesCompleted * 10;
+    }
+
     const newTotalXP = totalXP + xpEarned;
     const newLevel = Math.floor(newTotalXP / 100) + 1;
 
@@ -106,13 +123,23 @@ export default function App() {
   const treeCount = Math.min(level * 2, 10);
   const buildingCount = Math.max(0, Math.floor((level - 5) / 3));
 
+  // Duration options (includes 1 second if dev mode)
+  const durationOptions = DEV_MODE 
+    ? [1, 15 * 60, 25 * 60, 45 * 60, 60 * 60]
+    : [15 * 60, 25 * 60, 45 * 60, 60 * 60];
+
+  const formatDuration = (seconds) => {
+    if (seconds === 1) return '1s';
+    return `${seconds / 60}m`;
+  };
+
   return (
     <View style={[styles.container, { backgroundColor: theme.bg }]}>
       <StatusBar style="auto" />
 
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.title}>🌲 FocusScape</Text>
+        <Text style={styles.title}>🌲 FocusScape {DEV_MODE && '🔧'}</Text>
         <View style={styles.stats}>
           <Text style={styles.statText}>Level {level}</Text>
           <Text style={styles.statText}>🔥 {streak}</Text>
@@ -170,6 +197,9 @@ export default function App() {
         </Svg>
         <View style={styles.timeDisplay}>
           <Text style={[styles.timeText, { color: theme.primary }]}>{formatTime(timeRemaining)}</Text>
+          {duration === 1 && DEV_MODE && (
+            <Text style={styles.devLabel}>⚡ {DEV_XP_PER_SECOND} XP</Text>
+          )}
         </View>
       </View>
 
@@ -200,23 +230,23 @@ export default function App() {
 
       {/* Duration Selector */}
       <View style={styles.durationSelector}>
-        {[15, 25, 45, 60].map(mins => (
+        {durationOptions.map(seconds => (
           <TouchableOpacity
-            key={mins}
+            key={seconds}
             style={[
               styles.durationButton,
-              duration === mins * 60 && { backgroundColor: theme.primary }
+              duration === seconds && { backgroundColor: theme.primary }
             ]}
             onPress={() => {
-              setDuration(mins * 60);
-              setTimeRemaining(mins * 60);
+              setDuration(seconds);
+              setTimeRemaining(seconds);
               setIsRunning(false);
             }}
           >
             <Text style={[
               styles.durationText,
-              duration === mins * 60 && { color: '#FFF' }
-            ]}>{mins}m</Text>
+              duration === seconds && { color: '#FFF' }
+            ]}>{formatDuration(seconds)}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -300,6 +330,12 @@ const styles = StyleSheet.create({
     fontSize: 48,
     fontWeight: 'bold',
   },
+  devLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FF6B00',
+    marginTop: 5,
+  },
   controls: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -324,6 +360,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 10,
     marginVertical: 15,
+    flexWrap: 'wrap',
   },
   durationButton: {
     paddingHorizontal: 20,
@@ -414,9 +451,53 @@ const styles = StyleSheet.create({
 
 ---
 
+## 🔧 DEV MODE TESTING
+
+### Quick Testing Setup
+
+At the top of App.js, you'll see:
+
+```javascript
+// 🔧 DEV MODE - Set to true for testing
+const DEV_MODE = true;
+
+// 🎯 XP FOR 1-SECOND TIMER (easy testing)
+const DEV_XP_PER_SECOND = 100; // Adjust this!
+```
+
+### How to Use Dev Mode:
+
+**1. Rapid Level Testing:**
+- Look for the **1s** button (appears only when `DEV_MODE = true`)
+- Tap it to select 1-second timer
+- Press Start
+- ✅ **Instant level up!** (100 XP = 1 level)
+
+**2. Adjust XP Amount:**
+```javascript
+const DEV_XP_PER_SECOND = 100;  // Level up instantly
+const DEV_XP_PER_SECOND = 500;  // Jump 5 levels
+const DEV_XP_PER_SECOND = 1000; // Jump 10 levels
+const DEV_XP_PER_SECOND = 50;   // Half a level
+```
+
+**3. Test Different Levels:**
+- Want to see Level 10 world? Set `DEV_XP_PER_SECOND = 1000`, run once
+- Want to test theme unlocks? Get to Level 5, 10, 15 easily
+- Want to test building unlocks? Jump to Level 5+
+
+**4. Turn Off Dev Mode:**
+```javascript
+const DEV_MODE = false; // Hides 1-second timer, back to normal
+```
+
+---
+
 ## ✨ Features in This Version
 
 ✅ Pomodoro timer (15/25/45/60 min)
+✅ **DEV MODE: 1-second timer for testing**
+✅ **Adjustable XP rewards**
 ✅ XP & Level progression
 ✅ Visual world evolution (trees & buildings)
 ✅ 4 beautiful themes
@@ -428,19 +509,24 @@ const styles = StyleSheet.create({
 
 ## 🎯 Usage
 
-1. **Select duration** (15/25/45/60 minutes)
-2. **Press Start** to begin focus session
-3. **Watch your world grow** as you level up
-4. **Change themes** by tapping color circles at bottom
-5. **Build streaks** by focusing daily
+**Normal Mode:**
+1. Select duration (15/25/45/60 minutes)
+2. Press Start to begin focus session
+3. Watch your world grow as you level up
+
+**Dev/Testing Mode:**
+1. Select **1s** timer
+2. Adjust `DEV_XP_PER_SECOND` to desired amount
+3. Press Start
+4. Instantly see results (trees, buildings, themes)
 
 ---
 
 ## 📱 What You'll See
 
-- **Level 1-4**: Trees start appearing
-- **Level 5+**: Buildings unlock
+- **Level 1-4**: Trees start appearing (2 per level)
+- **Level 5+**: Buildings unlock (1 per 3 levels)
 - **Level 10+**: Full vibrant world
-- **4 Themes**: Forest, Ocean, Sunset, Midnight
+- **4 Themes**: Forest, Ocean, Sunset, Midnight (unlock at levels 1/5/10/15)
 
 Enjoy your productivity journey! 🌲✨

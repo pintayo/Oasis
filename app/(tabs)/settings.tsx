@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '../../store/useStore';
 import { getThemeById, getAvailableThemes, THEMES } from '../../utils/themes';
 import * as Haptics from 'expo-haptics';
+import { DEV_MODE, DEV_XP_PER_SECOND } from '../../utils/devConfig';
 
 export default function SettingsScreen() {
   const { progress, selectedTheme, setSelectedTheme, updateTimerState, timerState, loadLocalData } = useStore();
@@ -41,7 +42,14 @@ export default function SettingsScreen() {
         <Text style={[styles.title, { color: theme.colors.accent }]}>Settings</Text>
 
         <View style={[styles.card, { backgroundColor: '#fff' }]}>
-          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>Timer Duration</Text>
+          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>
+            Timer Duration {DEV_MODE && '🔧'}
+          </Text>
+          {DEV_MODE && (
+            <Text style={[styles.devModeLabel, { color: '#FF6B00' }]}>
+              Dev Mode Active - 1 second = {DEV_XP_PER_SECOND} XP
+            </Text>
+          )}
           <View style={styles.durationContainer}>
             <TextInput
               style={[styles.input, { borderColor: theme.colors.secondary, color: theme.colors.accent }]}
@@ -55,6 +63,39 @@ export default function SettingsScreen() {
           </View>
           
           <View style={styles.presetButtons}>
+            {DEV_MODE && (
+              <TouchableOpacity
+                style={[
+                  styles.presetButton,
+                  styles.devButton,
+                  { 
+                    backgroundColor: timerState.duration === 1
+                      ? '#FF6B00'
+                      : theme.colors.background 
+                  }
+                ]}
+                onPress={() => {
+                  setCustomDuration('0');
+                  updateTimerState({ 
+                    duration: 1,
+                    timeRemaining: 1,
+                  });
+                }}
+              >
+                <Text
+                  style={[
+                    styles.presetText,
+                    { 
+                      color: timerState.duration === 1
+                        ? '#fff' 
+                        : theme.colors.accent 
+                    }
+                  ]}
+                >
+                  1s
+                </Text>
+              </TouchableOpacity>
+            )}
             {[15, 25, 45, 60].map((duration) => (
               <TouchableOpacity
                 key={duration}
@@ -211,12 +252,23 @@ const styles = StyleSheet.create({
   presetButtons: {
     flexDirection: 'row',
     gap: 12,
+    flexWrap: 'wrap',
   },
   presetButton: {
     flex: 1,
+    minWidth: 60,
     paddingVertical: 12,
     borderRadius: 8,
     alignItems: 'center',
+  },
+  devButton: {
+    borderWidth: 2,
+    borderColor: '#FF6B00',
+  },
+  devModeLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginBottom: 12,
   },
   presetText: {
     fontSize: 16,

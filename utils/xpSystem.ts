@@ -1,7 +1,12 @@
+import { DEV_MODE, DEV_XP_PER_SECOND } from './devConfig';
+
 const XP_PER_MINUTE = 10;
 const XP_PER_LEVEL = 100;
 
-export const calculateXP = (minutes: number): number => {
+export const calculateXP = (minutes: number, isDev1SecTimer: boolean = false): number => {
+  if (DEV_MODE && isDev1SecTimer) {
+    return DEV_XP_PER_SECOND;
+  }
   return Math.floor(minutes * XP_PER_MINUTE);
 };
 
