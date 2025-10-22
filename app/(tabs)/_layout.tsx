@@ -6,7 +6,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#4CAF50',
+        tabBarActiveTintColor: '#5FD3D3',
         tabBarInactiveTintColor: '#999',
         tabBarStyle: {
           backgroundColor: '#fff',
@@ -30,7 +30,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="island"
         options={{
-          title: 'Island',
+          title: 'Oasis',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="earth-outline" size={size} color={color} />
           ),

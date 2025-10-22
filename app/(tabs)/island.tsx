@@ -47,7 +47,7 @@ export default function IslandScreen() {
     >
       <SafeAreaView style={styles.safeArea} edges={['top']}>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: colors.text }]}>Your Island</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Your Oasis</Text>
           <Text style={[styles.subtitle, { color: colors.text, opacity: 0.7 }]}>Level {currentLevel}</Text>
         </View>
 
@@ -109,7 +109,7 @@ export default function IslandScreen() {
                       </Text>
                     </View>
                     {selectedBuilding === building.id && (
-                      <Text style={[styles.tapHint, { color: colors.primary }]}>Tap island to place</Text>
+                      <Text style={[styles.tapHint, { color: colors.primary }]}>Tap oasis to place</Text>
                     )}
                   </TouchableOpacity>
                 );
