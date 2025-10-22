@@ -1,0 +1,428 @@
+🌲 FocusScape: Ultra-Aesthetic Productivity Timer - Complete Build Prompt
+EXECUTIVE BRIEF
+Build an iOS-first gamified productivity timer with BeReal-meets-Forest visual aesthetic. The design prioritizes viral shareability, micro-interactions for delight, and minimalist calm—proven to boost retention by 35%+ and generate viral TikTok content.
+
+🎨 VISUAL THEME: "Calm Gradient Sanctuary"
+Core Aesthetic Direction
+Style: Minimalist + Nature Growth + Soft Gradients + Micro-interactions
+Inspiration: Flocus + Forest + BeReal's simplicity + Duolingo's animations
+Feeling: Cozy, rewarding, zen-productive (NOT cold or clinical)
+
+Color Palette (Accessibility-Optimized)
+Primary background gradient: Soft white (#F5F5F0) → Pale sage green (#E8F0E8)
+
+Accent 1 (progress/growth): Mint green (#C4E8E1)
+
+Accent 2 (completion): Dusty rose (#F0C8C8) for celebratory moments
+
+Accent 3 (UI elements): Soft navy (#2C3E50) for text/icons
+
+Dark mode: Deep navy (#1A1F2E) background with neon mint accents (#5FD3D3)
+
+Secondary tone (premium features): Lavender (#E6D9F0)
+
+Typography
+Display: Inter or Poppins (rounded, friendly, modern)
+
+Body: System font (SF Pro Display on iOS for native feel)
+
+Font sizing: Large, breathable (hierarchy = less cognitive load)
+
+⏱️ SCREEN BREAKDOWN: Complete MVP UI
+Screen 1: HOME / TIMER SCREEN (Primary Focus)
+Purpose: Central hub where 80% of user time happens
+
+Layout:
+
+text
+[Top bar - minimal: time of day + greeting + settings icon]
+
+[BIG central timer circle - 300px diameter]
+  - Circular progress ring (animated, fills with soft gradient)
+  - Timer text in center: "25:00" (large, 48pt)
+  - Subtle pulsing glow effect on ring during countdown
+
+[Below timer - seedling/tree visualization]
+  - Shows current tree in growth state
+  - Tree grows incrementally as timer counts down
+  - Start: tiny seedling
+  - End: small tree with full foliage
+  - Animation: smooth, organic branch growth (NOT jarring)
+
+[Bottom section - Action buttons]
+  - LARGE START button (mint green, 60px tall, rounded corners)
+    - Micro-interaction: Tap → button scales down 0.95x, vibrates, color brightens
+  - PAUSE button (appears only during active timer)
+    - Icon: Pause symbol, soft animated hover effect
+  - Small "Skip" text link (if user needs to quit early - with sad tree animation)
+Micro-Interactions During Timer:
+
+Every 5-minute checkpoint: Tiny leaf animation floats across screen
+
+At 1 minute remaining: Gentle color pulse (mint → brighter mint)
+
+Timer complete: Celebration animation (see below)
+
+Screen 2: COMPLETION CELEBRATION (10 seconds, then auto-dismiss)
+Triggers: After timer reaches 00:00
+
+Full-screen animation sequence:
+
+text
+ Confetti-like leaf particles burst from top (500ms)
+ Tree grows by one full stage with branch extensions (800ms)
+ XP +10 text appears with bouncy scaling animation (300ms)
+ Level progress bar fills by small amount with gradient animation (600ms)
+ Dust sparkle particles fade out (400ms total)
+ Auto-dismiss to home screen after 10 seconds OR tap to dismiss
+Sound (if audio enabled):
+
+Gentle chime + subtle nature ambience sounds (not jarring)
+
+Screen 3: PROGRESS / STATS
+Shows: Today's focus sessions, XP, current level, world state
+
+Layout:
+
+text
+[Your Forest Today]
+  - Visual representation of all trees planted today (small grid)
+  - Each tree = 1 completed session
+  - Shows full tree if completed, sad/wilted if abandoned
+
+[XP Progress Bar]
+  - Animated bar filling toward next level
+  - Shows "Level 3 / 150 XP" with smooth number counter animation
+  - Color: Gradient mint → lavender
+
+[Quick Stats]
+  - Today: 2 sessions, 50 minutes
+  - Streak: 5 days (with fire emoji)
+  - Total XP: 340
+  - Simple, minimal cards (light background)
+
+[Animated Daily Forecast]
+  - "Come back in 12 hours for your next focus boost! 🌱"
+Screen 4: WORLD / THEMES (Premium)
+Shows: Unlocked themes, preview locked themes
+
+Layout:
+
+text
+[Horizontal scrollable carousel of worlds]
+
+Each theme card:
+  - Preview thumbnail (tree in that world)
+  - Theme name (e.g., "Forest", "Desert Oasis", "Mountain Meadow")
+  - Lock icon if premium
+  - Tap to select/preview
+  - Micro-interaction: Card scales slightly on tap, brief animation preview
+
+Locked premium themes show:
+  - Blurred preview
+  - "Unlock with Premium" button
+  - Price (€4.99/month)
+🎬 ANIMATION LIBRARY (Detailed Micro-Interactions)
+1. Timer Ring Animation
+Type: SVG circular progress
+
+Duration: Matches timer countdown (e.g., 25 minutes)
+
+Effect: Smooth stroke animation, gradient color shift (mint → lavender at 50%)
+
+Curve: Ease-in-out
+
+Performance: 60fps using react-native-reanimated V3
+
+2. Tree Growth Animation
+Type: 2D sprite-based or SVG morphing
+
+Stages: Seed → Sprout → Sapling → Young Tree → Mature Tree
+
+Trigger: Incremental every X minutes (visual feedback every 5 min checkpoint)
+
+Effect: Smooth scaling + branch extends with organic easing
+
+Performance: GPU-accelerated, minimal re-renders
+
+3. Celebration Burst
+Type: Particle system (leaf confetti)
+
+Duration: 500ms burst + 1s fade-out
+
+Effect: 30-50 particles spawn from top, fall/float down with gravity physics
+
+Color: Mix of sage green (#C4E8E1) and dusty rose (#F0C8C8)
+
+Performance: Reanimated V3 native driver for smoothness
+
+4. XP Number Counter
+Type: Animated text number
+
+Duration: 800ms
+
+Effect: "+10" text bounces in from bottom, scales up 1.2x then settles to 1x
+
+Color: Mint green with white glow
+
+Curve: Spring animation (bounciness = 0.8)
+
+5. Level-Up Bar Fill
+Type: Animated progress bar
+
+Duration: 600ms
+
+Effect: Smooth gradient fill, subtle shimmer effect across bar
+
+Color: Mint → Lavender gradient
+
+Sound: Optional gentle "ding" (if audio on)
+
+6. Button Press Feedback
+Type: Haptic + scale animation
+
+Duration: 150ms
+
+Effect: Tap → button scales 0.95x + haptic pulse + color brightens
+
+Reset: Scales back to 1x smoothly
+
+Curve: Spring (tension = 50, friction = 8)
+
+7. Tree Wilting Animation (On Abandon)
+Type: Sprite rotation + desaturation
+
+Duration: 800ms
+
+Effect: Tree droops (rotates -15°), color fades to grayscale, sad face appears briefly
+
+Messaging: "Your tree needs you..." text overlay
+
+Psychology: Emotional trigger for guilt-based retention loop
+
+8. Leaf Float Animation
+Type: Continuous loop (background)
+
+Timing: Triggers every 5-minute checkpoint during active timer
+
+Effect: 1-3 leaves float diagonally across screen, fade out
+
+Duration: 2s per leaf
+
+Color: Vary between sage and mint with transparency
+
+🎯 INTERACTION FLOW: Complete User Journey
+Session Start
+text
+[Home screen] 
+  ↓ (User taps START)
+  [Button scale animation 150ms]
+  ↓ [Haptic feedback]
+  ↓ [Timer begins, ring animation starts]
+  ↓ [Tree seedling visible, starts subtle grow animation]
+  [Every 5 min: leaf floats across screen]
+  [At 1 min left: ring color pulses faster]
+  ↓ (Timer ends)
+  [CELEBRATION SCREEN - 10 second sequence]
+  ↓ [Auto-return to home OR user taps continue]
+Session Abandon (Early Exit)
+text
+[User taps PAUSE/SKIP]
+  ↓ [Confirm modal: "Your tree will wilt. Continue?" with sad emoji]
+  ↓ [If confirmed: tree wilting animation 800ms]
+  ↓ [No XP earned, streak breaks, sad message]
+  ↓ [Return to home]
+Level Up Trigger
+text
+[XP reaches next threshold during celebration]
+  ↓ [Full-screen level-up animation plays]
+  ↓ [Larger confetti burst]
+  ↓ [NEW THEME UNLOCKED message if applicable]
+  ↓ [Celebration lasts 3 seconds extra]
+🔧 TECHNICAL IMPLEMENTATION SPECS
+Animation Libraries (SDK 54 Compatible)
+Reanimated V3: Core animation engine (GPU-accelerated)
+
+React Native Skia: SVG/2D graphics rendering for tree
+
+Lottie: Pre-made celebration animations (optional, for complexity)
+
+Expo Haptics: Vibration feedback
+
+Performance Targets
+All animations: 60fps on iPhone 12+
+
+Tree growth: Native thread (not JS thread) to prevent lag
+
+Particle effects: Max 50 particles, GPU culling
+
+Memory: < 80MB total app size
+
+State Management (For Animations)
+text
+useSharedValue() for:
+  - Timer progress (0 → 100%)
+  - Tree growth stage (0 → 5)
+  - Celebration animation progress
+  - Button press state
+
+useAnimatedStyle() for:
+  - Ring rotation
+  - Tree scale/position
+  - Button scale feedback
+  - Particle positions
+📱 SCREEN-BY-SCREEN PROMPT FOR REPLIT
+text
+Build FocusScape with these exact animation + visual specs:
+
+SCREENS TO BUILD:
+1. Home/Timer Screen
+   - Circular progress ring (animated SVG, 300px, gradient mint→lavender)
+   - Central timer text: "25:00" (large, 48pt, Inter font)
+   - Below: Animated tree seedling that grows during countdown
+   - Big START button: Mint green, scale animation on tap, haptic feedback
+   - Micro-interaction: Leaf particles float every 5 minutes
+   - At 1 min left: Ring pulses faster (color flashes brighter)
+
+2. Celebration Screen (Triggers on timer completion)
+   - Full-screen confetti burst (50 sage/rose colored particles, 500ms)
+   - Tree animates to next growth stage (smooth branch extension)
+   - "+10 XP" text bounces in with scale animation
+   - Level bar fills with gradient shimmer (600ms)
+   - "Level 3 • 150/200 XP" counter displays
+   - Auto-dismiss after 10 seconds or tap to continue
+   - Optional: Gentle chime sound + nature ambience
+
+3. Progress/Stats Screen
+   - Grid of today's trees (each = 1 completed session)
+   - XP progress bar with animated counter ("340 XP total")
+   - Streak display: "5 day streak 🔥"
+   - Today's summary: "2 sessions • 50 minutes focused"
+   - Daily encouragement message with animation
+
+4. Worlds/Themes Screen
+   - Horizontal scrollable carousel
+   - Each theme: Preview image + name + lock icon if premium
+   - Micro-interaction: Card scales on tap, brief world preview animates
+   - Premium themes show blur + "Unlock" button
+
+ANIMATION SPECS:
+- Timer ring: SVG circular progress, 60fps, smooth ease-in-out
+- Tree growth: 5 stages, morphing animation every checkpoint (5 min intervals)
+- Celebration: Spring animation (bounciness 0.8) for particle burst + XP counter
+- Leaf float: Diagonal motion, 2s duration, fade-out curve, repeats every 5 min
+- Button press: Scale 0.95x on tap (150ms), haptic feedback, color brighten
+
+LIBRARIES:
+- react-native-reanimated V3 (GPU-accelerated)
+- React Native Skia (SVG tree rendering)
+- Expo Haptics (vibration feedback)
+- AsyncStorage (session persistence)
+
+DESIGN SYSTEM:
+- Primary background: Soft white #F5F5F0 → sage green #E8F0E8 gradient
+- Accent (progress): Mint green #C4E8E1
+- Accent (celebration): Dusty rose #F0C8C8
+- Text: Soft navy #2C3E50
+- Dark mode: Deep navy #1A1F2E + neon mint #5FD3D3
+- Font: Inter (Poppins fallback), rounded sans-serif
+- Spacing: Generous whitespace, rounded corners everywhere
+- Border radius: 20px default for buttons/cards
+
+COLOR PALETTE IN CODE:
+const colors = {
+  bg: '#F5F5F0',
+  bgAccent: '#E8F0E8',
+  primary: '#C4E8E1', // mint
+  accent: '#F0C8C8', // dusty rose
+  text: '#2C3E50', // navy
+  dark: '#1A1F2E',
+  neon: '#5FD3D3',
+  lavender: '#E6D9F0',
+};
+
+PRIORITY:
+1. Timer ring animation (core)
+2. Tree growth animation (core)
+3. Celebration sequence (viral hook)
+4. Micro-interactions (delight)
+5. Polish + performance optimization
+
+TARGET: Smooth 60fps, beautiful, emotionally engaging, ready for TikTok clips.
+💰 MONETIZATION INTEGRATION POINTS
+Free Tier
+Default "Forest" theme
+
+3 tree types
+
+Basic stats
+
+Premium Paywall
+Worlds: Desert Oasis, Mountain Meadow, Underwater Garden, Space Greenhouse
+
+Advanced stats: Weekly/monthly trends
+
+AI mentor: ChatGPT API integration (encouragement messages)
+
+Real tree planting: Partner with One Tree Planted API
+
+Paywall trigger: Level 8 (after ~30 min focus time invested)
+Button placement: Themes screen + settings
+Animation: Premium theme cards glow with lavender shimmer effect
+
+🚀 VIRAL HOOKS FOR TIKTOK/INSTAGRAM
+"My Forest After 7 Days" — Side-by-side comparison of tree progression
+
+"I abandoned my tree" — Sad tree wilting animation (guilt-based)
+
+"Level-up celebration" — Confetti burst reaction video (30-second clip)
+
+"Focus time leaderboard" — Friend comparison (future feature teaser)
+
+Video template ideas:
+
+Timelapse of tree growing across week
+
+"Here's what happens when you miss a day" (sad animation)
+
+Celebration screen reaction compilation
+
+📋 FINAL DELIVERABLES CHECKLIST
+✅ Full responsive React Native app (SDK 54)
+
+✅ Animated timer with SVG ring (60fps)
+
+✅ Tree growth animation system (5 stages)
+
+✅ Celebration particle burst sequence
+
+✅ Micro-interactions (button feedback, leaf floats)
+
+✅ 4 screens fully styled with color palette
+
+✅ Dark mode support
+
+✅ Haptic feedback integration
+
+✅ Supabase auth + session persistence
+
+✅ AsyncStorage for offline timer
+
+✅ Performance optimized (< 120MB bundle)
+
+✅ iOS 14+ compatible (latest Expo Go tested)
+
+✅ README with setup + animation explanations
+
+🎥 ANIMATION REFERENCE VIDEOS
+Look at these for inspo before building:
+
+Forest app (tree growth mechanic)
+
+Flocus (pastel aesthetic + smooth transitions)
+
+Duolingo (celebration animations)
+
+BeReal (simplicity + calm design)
+
+Calm app (meditation timer animations)
