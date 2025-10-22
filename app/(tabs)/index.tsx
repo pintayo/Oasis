@@ -235,6 +235,40 @@ export default function TimerScreen() {
           </View>
         </View>
 
+        {!timerState.isRunning && (
+          <View style={styles.durationSelector}>
+            <Text style={[styles.durationLabel, { color: colors.text, opacity: 0.7 }]}>Duration</Text>
+            <View style={styles.durationButtons}>
+              {[15, 25, 45, 60].map((minutes) => (
+                <TouchableOpacity
+                  key={minutes}
+                  style={[
+                    styles.durationButton,
+                    { 
+                      backgroundColor: timerState.duration === minutes * 60 ? colors.primary : (isDark ? colors.bgAccent : 'rgba(255, 255, 255, 0.6)'),
+                      borderColor: colors.primary,
+                    }
+                  ]}
+                  onPress={() => {
+                    updateTimerState({
+                      duration: minutes * 60,
+                      timeRemaining: minutes * 60,
+                    });
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  }}
+                >
+                  <Text style={[
+                    styles.durationButtonText,
+                    { color: timerState.duration === minutes * 60 ? '#FFFFFF' : colors.text }
+                  ]}>
+                    {minutes}m
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        )}
+
         <View style={styles.timerSection}>
           <View style={styles.ringContainer}>
             <SimpleTimerRing
@@ -490,5 +524,36 @@ const styles = StyleSheet.create({
     ...typography.body,
     color: 'rgba(255, 255, 255, 0.5)',
     fontSize: 14,
+  },
+  durationSelector: {
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.md,
+    alignItems: 'center',
+  },
+  durationLabel: {
+    ...typography.caption,
+    fontSize: 12,
+    fontWeight: '600',
+    marginBottom: spacing.sm,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  durationButtons: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    justifyContent: 'center',
+  },
+  durationButton: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: 12,
+    minWidth: 60,
+    alignItems: 'center',
+    borderWidth: 2,
+  },
+  durationButtonText: {
+    ...typography.body,
+    fontWeight: '700',
+    fontSize: 16,
   },
 });

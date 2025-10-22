@@ -9,7 +9,6 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { getColors, typography, spacing } from '../utils/designSystem';
 import { useDarkMode } from '../utils/useDarkMode';
@@ -48,7 +47,6 @@ export default function SimpleCelebration({
   newlyUnlockedBuildings = [],
   onDismiss,
 }: SimpleCelebrationProps) {
-  const router = useRouter();
   const isDark = useDarkMode();
   const colors = getColors(isDark);
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -187,7 +185,6 @@ export default function SimpleCelebration({
         ]).start(() => {
           onDismiss();
           setParticles([]);
-          router.push('/(tabs)/island');
         });
       }, 5000);
 
@@ -220,7 +217,6 @@ export default function SimpleCelebration({
     ]).start(() => {
       onDismiss();
       setParticles([]);
-      router.push('/(tabs)/island');
     });
   };
 
@@ -346,7 +342,7 @@ export default function SimpleCelebration({
               {leveledUp && <Text style={styles.levelUpSubtitle}>Amazing progress! 🌱</Text>}
               
               <Text style={[styles.tapHint, { color: leveledUp ? 'rgba(255, 255, 255, 0.6)' : isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.4)' }]}>
-                Tap to continue or wait 5s
+                Tap to continue
               </Text>
             </LinearGradient>
           </Animated.View>
