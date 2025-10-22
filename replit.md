@@ -107,7 +107,8 @@ types/
 - **Manual control**: Three-button toggle in Settings (System, Light, Dark)
 - **Dark palette**: Dark background (#1A1F2E → #16213E), white text (#FFFFFF), neon mint accents (#5FD3D3)
 - **Persistent preference**: Dark mode choice saved to AsyncStorage and loaded on app start
-- **Complete UI theming**: All Settings screen elements (cards, buttons, text, inputs) adapt to dark mode
+- **App-wide theming**: All screens (Timer, Island, Progress, Settings) fully support dark mode with proper gradients, text colors, and contrast
+- **System indicator**: When "System" is selected, Settings shows current device theme detection
 - **useDarkMode hook**: Custom hook that respects manual preference over system setting
 
 ## State Management
