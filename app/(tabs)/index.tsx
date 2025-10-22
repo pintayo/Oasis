@@ -109,7 +109,23 @@ export default function TimerScreen() {
     }
   };
 
-  const handleReset = () => {
+  const handleReset = async () => {
+    const timeElapsed = timerState.duration - timerState.timeRemaining;
+    const minutesStudied = Math.floor(timeElapsed / 60);
+    
+    if (minutesStudied > 0) {
+      const result = await completeSession(minutesStudied);
+      
+      setCelebrationData({
+        xpEarned: result.xpEarned,
+        leveledUp: result.leveledUp,
+        newLevel: result.newLevel,
+        resourcesEarned: result.resourcesEarned,
+        newlyUnlockedBuildings: result.newlyUnlockedBuildings,
+      });
+      setShowCelebration(true);
+    }
+    
     resetTimer();
   };
 
@@ -143,7 +159,7 @@ export default function TimerScreen() {
       >
         <SafeAreaView style={styles.focusModeSafeArea} edges={['top', 'bottom']}>
           <View style={styles.focusModeHeader}>
-            <Text style={styles.focusBrandText}>Level {currentLevel} | 🌱 FocusScape</Text>
+            <Text style={styles.focusBrandText}>Level {currentLevel} | 🌱 Oasis</Text>
             <TouchableOpacity
               onPress={() => {
                 setFocusMode(false);

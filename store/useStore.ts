@@ -112,7 +112,13 @@ export const useStore = create<AppState>((set, get) => ({
     const oldLevel = calculateLevel(oldXP);
     const newLevel = calculateLevel(newXP);
     
-    const resourcesEarned = { ...RESOURCE_REWARDS_PER_SESSION };
+    const BASE_SESSION_MINUTES = 25;
+    const sessionRatio = durationMinutes / BASE_SESSION_MINUTES;
+    const resourcesEarned = {
+      wood: Math.floor(RESOURCE_REWARDS_PER_SESSION.wood * sessionRatio),
+      stone: Math.floor(RESOURCE_REWARDS_PER_SESSION.stone * sessionRatio),
+      coins: Math.floor(RESOURCE_REWARDS_PER_SESSION.coins * sessionRatio),
+    };
     const updatedResources = {
       wood: island.resources.wood + resourcesEarned.wood,
       stone: island.resources.stone + resourcesEarned.stone,
