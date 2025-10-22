@@ -18,6 +18,10 @@ export default function IslandScreen() {
     building => island.unlockedBuildings.includes(building.id)
   );
 
+  const lockedBuildings = Object.values(BUILDINGS)
+    .filter(building => !island.unlockedBuildings.includes(building.id))
+    .sort((a, b) => a.unlockLevel - b.unlockLevel);
+
   const handleBuildingSelect = (buildingId: string) => {
     setSelectedBuilding(selectedBuilding === buildingId ? null : buildingId);
   };
@@ -113,6 +117,51 @@ export default function IslandScreen() {
         {availableBuildings.length === 0 && (
           <View style={styles.emptyState}>
             <Text style={styles.emptyText}>Complete focus sessions to unlock buildings! 🌱</Text>
+          </View>
+        )}
+
+        {lockedBuildings.length > 0 && (
+          <View style={styles.lockedSection}>
+            <Text style={styles.sectionTitle}>Coming Soon 🔒</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.buildingsScroll}
+              contentContainerStyle={styles.buildingsContent}
+            >
+              {lockedBuildings.map((building) => {
+                const levelsToGo = building.unlockLevel - currentLevel;
+                const progress = Math.min((currentLevel / building.unlockLevel) * 100, 100);
+
+                return (
+                  <View
+                    key={building.id}
+                    style={[styles.buildingCard, styles.lockedCard]}
+                  >
+                    <Text style={styles.lockedEmoji}>{building.emoji}</Text>
+                    <Text style={styles.buildingName}>{building.name}</Text>
+                    
+                    <View style={styles.lockBadge}>
+                      <Text style={styles.lockIcon}>🔒</Text>
+                      <Text style={styles.lockText}>Level {building.unlockLevel}</Text>
+                    </View>
+
+                    <View style={styles.progressBarContainer}>
+                      <View style={[styles.progressBar, { width: `${progress}%` }]} />
+                    </View>
+                    <Text style={styles.progressText}>
+                      {levelsToGo > 0 ? `${levelsToGo} levels to go` : 'Ready to unlock!'}
+                    </Text>
+
+                    <View style={styles.costContainer}>
+                      <Text style={[styles.costText, styles.lockedCostText]}>
+                        🪵 {building.cost.wood} 🪨 {building.cost.stone} 🪙 {building.cost.coins}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
+            </ScrollView>
           </View>
         )}
       </SafeAreaView>
@@ -238,5 +287,58 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: 'center',
     opacity: 0.7,
+  },
+  lockedSection: {
+    paddingBottom: spacing.lg,
+    paddingTop: spacing.sm,
+  },
+  lockedCard: {
+    opacity: 0.7,
+    backgroundColor: 'rgba(200, 200, 200, 0.5)',
+  },
+  lockedEmoji: {
+    fontSize: 36,
+    marginBottom: spacing.sm,
+    opacity: 0.4,
+  },
+  lockBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: 12,
+    marginVertical: spacing.xs,
+  },
+  lockIcon: {
+    fontSize: 12,
+    marginRight: 4,
+  },
+  lockText: {
+    ...typography.caption,
+    color: '#EF4444',
+    fontWeight: '700',
+  },
+  progressBarContainer: {
+    width: '100%',
+    height: 6,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+    borderRadius: 3,
+    marginTop: spacing.xs,
+    overflow: 'hidden',
+  },
+  progressBar: {
+    height: '100%',
+    backgroundColor: colors.primary,
+    borderRadius: 3,
+  },
+  progressText: {
+    ...typography.caption,
+    color: colors.text,
+    marginTop: 4,
+    fontSize: 10,
+  },
+  lockedCostText: {
+    opacity: 0.6,
   },
 });

@@ -1,0 +1,163 @@
+Build FocusScape Phase 2 enhancements (Expo SDK 51, keep Expo Go compatibility):
+
+═══════════════════════════════════════════════════════════════════
+
+TIER 1 - CRITICAL (Build First):
+
+1. LOCKED BUILDING PREVIEW CAROUSEL
+   - Show upcoming unlockable buildings below "Available Buildings"
+   - Each card displays:
+     * Building name + icon
+     * "Unlock at Level X" (red lock icon)
+     * Required resources (wood, stone, coins)
+     * Progress bar: (currentLevel / unlocksAtLevel) * 100
+     * Grayed out silhouette if locked
+   - Horizontal scrollable carousel
+   - Tap to see tooltip: "Complete X more focus sessions to unlock"
+   - Make buildings feel aspirational (users excited for Level 15 house, etc.)
+
+2. PURE FOCUS MODE ("StandBy Mode")
+   - Add toggle on Timer screen: "Focus Mode" / "Island View"
+   - Focus Mode layout:
+     * Top left: "Level 7 | 🌱 FocusScape"
+     * Center (80% screen): Massive timer "15:00"
+     * Animated circular progress ring (mint→lavender gradient)
+     * Subtle pulsing breathing animation
+     * Bottom: Small [PAUSE] button + live resource counter "+120 wood"
+   - Full-screen immersive (hide all other UI)
+   - Keep screen from locking: Use `useKeepAwake()` from Expo
+   - Every 5 min: Soft notification "5 min in. You're doing great! 🌱" (fade after 2s)
+   - At 1 min left: Breathing animation speeds up, timer glows
+   - On completion: Show celebration inline, then transition back to island
+
+3. COMPLETION CELEBRATION ANIMATIONS
+   - Timer → 00:00 triggers sequence:
+     [500ms] Confetti burst (50-80 particles: leaves, stars, drops)
+     [300ms] "+50 Wood +25 Stone +10 Coins" bounces in (spring animation)
+     [1000ms] Resources visible at center, fade out
+     [If level up] "LEVEL UP! 7 → 8" with gold flash
+     [If building unlocked] "🏠 HOUSE UNLOCKED!" notification
+     [2000ms] Island visualization: New tree grows in world, camera pans
+     [5000ms] Auto-transition to island view
+   - Particles: Use Reanimated V3 for physics
+   - User can tap anywhere to skip sequence
+   - Play optional "ding" sound + haptic feedback
+
+4. DOG COMPANION SYSTEM (Level 25 unlock)
+   - Unlock at Level 25: Modal "A stray dog found your island! 🐕"
+   - Dog appears on island:
+     * Sprite-based animated dog (sitting by campfire)
+     * Breathing animation (every 5 sec: tail wag)
+     * Tap to pet: Play animation + happiness increase
+   - New "Pet" tab in bottom nav bar:
+     * Large dog image (animated)
+     * Name: "Max" (editable)
+     * Happiness meter: 0-10 (visual bar)
+     * Interactions today: "2/5"
+     * Streak bonus: "+10% focus XP when Max happy"
+   - Daily guilt mechanic:
+     * If no focus for 24h: Dog appears sad on island
+     * Notification: "Max misses you 😢 Come focus with him"
+     * Complete 1 session → Dog happy again
+   - Dog animations: idle, happy (jump), sad (head down), interaction (pet animation)
+
+5. DARK MODE SUPPORT
+   - Detect system color scheme: useColorScheme()
+   - Add Settings toggle for manual override
+   - Dark palette:
+     * Background: #1A1F2E → #16213E gradient
+     * Text: #FFFFFF
+     * Timer ring: Neon mint #5FD3D3 (pops on dark background)
+     * Island trees: Darker sage, more contrast
+     * Confetti: Brighter colors (more visible on dark)
+   - Apply to ALL screens: Timer, Island, Progress, Settings
+   - Save preference to AsyncStorage
+   - Test: Confetti visible on dark, UI readable
+
+6. MONETIZATION: PREMIUM PAYWALL v3
+   - Trigger at Level 8 (after ~40 min invested)
+   - Modal shows:
+     * 💎 Premium Features:
+       - All 5 island themes (preview locked with blur)
+       - Rare animals (Phoenix, Dragon)
+       - Advanced buildings
+       - AI Coach integration
+       - No ads
+     * Pricing: $4.99/month OR $39.99/year
+     * [7-Day Free Trial] button (main CTA)
+     * [Subscribe] button
+     * [Later] button
+   - Use RevenueCat SDK for easy subscription handling
+   - Show "Premium" badge on locked features
+   - Test free trial flow
+
+═══════════════════════════════════════════════════════════════════
+
+TIER 2 - HIGH-VALUE (Next Priority):
+
+7. SOCIAL SHARE FEATURE
+   - Add "Share Island" button on Island screen
+   - Generates screenshot of island + stats
+   - Caption template: "Day 7 of building my island 🏝️ Level 7"
+   - Share to: Instagram, TikTok, WhatsApp, Twitter
+   - Use React Native Share API
+
+8. AMBIENT SOUNDS (Optional)
+   - Add sound toggle in Settings
+   - Forest ambience (birds, wind) for forest theme
+   - Fire crackling for campfire presence
+   - Ocean waves for ocean theme
+   - Rain sounds (universal)
+   - Fades out when timer completes
+   - Use Expo Audio or React Native Sound
+
+9. ACHIEVEMENT BADGES
+   - Unlock badges on milestones:
+     * "7-Day Streak 🔥"
+     * "100 Trees Planted 🌳"
+     * "Level 25 Hero 🦸"
+     * "Island Decorator" (5 structures built)
+   - Display badges in Progress screen
+   - Badge animations on unlock
+   - Shareable badge images
+
+10. LEVEL MILESTONE ANIMATIONS
+    - Level 10: Fireworks burst over island
+    - Level 25: Dog appears with celebration
+    - Level 50: Entire island glows golden
+    - Unlock special decorations at each milestone
+
+═══════════════════════════════════════════════════════════════════
+
+TECHNICAL REQUIREMENTS:
+- Keep Expo Go compatibility (all native modules supported by Expo)
+- Performance: 60fps on iPhone 11+
+- Bundle size: Target <10MB (add dark mode + animations carefully)
+- Dark mode: Test confetti visibility, text contrast
+- Animations: Use Reanimated V3 native driver for smoothness
+- Audio: Use Expo.Audio (Expo-managed)
+- Subscriptions: RevenueCat handles complexity
+
+TESTING CHECKLIST:
+✅ Locked buildings show aspirational progress
+✅ Focus Mode is distraction-free + StandBy aesthetic
+✅ Celebration animations feel rewarding (dopamine hit)
+✅ Dog mechanics create emotional attachment
+✅ Dark mode readable + beautiful
+✅ Premium paywall converts (test with fake purchase)
+✅ All animations 60fps on device
+✅ Share feature generates proper image
+✅ Audio fades correctly
+
+BUILD ORDER (7-10 days total):
+Day 1-2: Locked building preview + Focus Mode
+Day 3: Celebration animations + particle system
+Day 4: Dog companion system + interactions
+Day 5: Dark mode implementation + Settings
+Day 6: Premium paywall + RevenueCat integration
+Day 7: Social share + achievements
+Day 8-10: Polish, testing, optimization
+
+PRIORITY: Locked buildings + Focus Mode first (core engagement loops).
+Then celebrate completion + dog (dopamine hooks).
+Then monetize (premium paywall).

@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useKeepAwake, activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import { useRouter } from 'expo-router';
 import { useStore } from '../../store/useStore';
 import SimpleTimerRing from '../../components/SimpleTimerRing';
 import SimpleTree from '../../components/SimpleTree';
@@ -10,9 +12,10 @@ import SimpleCelebration from '../../components/SimpleCelebration';
 import { colors, typography, spacing } from '../../utils/designSystem';
 import { Ionicons } from '@expo/vector-icons';
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 export default function TimerScreen() {
+  const router = useRouter();
   const {
     progress,
     timerState,
@@ -24,6 +27,7 @@ export default function TimerScreen() {
   } = useStore();
 
   const [showCelebration, setShowCelebration] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [celebrationData, setCelebrationData] = useState({
     xpEarned: 0,
     leveledUp: false,
@@ -38,6 +42,18 @@ export default function TimerScreen() {
   useEffect(() => {
     loadLocalData();
   }, []);
+
+  useEffect(() => {
+    if (focusMode && timerState.isRunning && !timerState.isPaused) {
+      activateKeepAwakeAsync();
+    } else {
+      deactivateKeepAwake();
+    }
+
+    return () => {
+      deactivateKeepAwake();
+    };
+  }, [focusMode, timerState.isRunning, timerState.isPaused]);
 
   useEffect(() => {
     if (timerState.isRunning && !timerState.isPaused) {
@@ -107,6 +123,91 @@ export default function TimerScreen() {
   const currentXPInLevel = (progress?.totalXP || 0) % 100;
   const currentLevel = progress?.currentLevel || 1;
 
+  const durationMinutes = Math.floor(timerState.duration / 60);
+  const estimatedResources = {
+    wood: Math.floor((durationMinutes / 25) * 20),
+    stone: Math.floor((durationMinutes / 25) * 10),
+    coins: Math.floor((durationMinutes / 25) * 5),
+  };
+
+  if (focusMode) {
+    return (
+      <LinearGradient
+        colors={['#1A1F2E', '#16213E']}
+        style={styles.focusModeContainer}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+      >
+        <SafeAreaView style={styles.focusModeSafeArea} edges={['top', 'bottom']}>
+          <View style={styles.focusModeHeader}>
+            <Text style={styles.focusBrandText}>Level {currentLevel} | 🌱 FocusScape</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setFocusMode(false);
+                router.push('/(tabs)/island');
+              }}
+            >
+              <Ionicons name="contract-outline" size={24} color="rgba(255, 255, 255, 0.8)" />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.focusModeCenter}>
+            <SimpleTimerRing
+              progress={timerProgress}
+              size={320}
+              strokeWidth={16}
+              isPulsing={isPulsing}
+            />
+            <View style={styles.focusModeTimerContainer}>
+              <Text style={styles.focusModeTimer}>{formatTime(timerState.timeRemaining)}</Text>
+              <Text style={styles.focusModeLabel}>
+                {timerState.isRunning && !timerState.isPaused ? 'Deep Focus' : 'Ready to Begin'}
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.focusModeControls}>
+            {timerState.isRunning && !timerState.isPaused && (
+              <View style={styles.resourcePreview}>
+                <Text style={styles.resourcePreviewText}>
+                  +{estimatedResources.wood}🪵 +{estimatedResources.stone}🪨 +{estimatedResources.coins}🪙
+                </Text>
+              </View>
+            )}
+            
+            <TouchableOpacity
+              style={styles.focusPauseButton}
+              onPress={handleStartPause}
+            >
+              <Text style={styles.focusPauseText}>
+                {timerState.isRunning && !timerState.isPaused ? 'PAUSE' : 'START'}
+              </Text>
+            </TouchableOpacity>
+
+            {timerState.isRunning && (
+              <TouchableOpacity
+                style={styles.focusResetButton}
+                onPress={handleReset}
+              >
+                <Text style={styles.focusResetText}>Reset</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </SafeAreaView>
+
+        <SimpleCelebration
+          visible={showCelebration}
+          xpEarned={celebrationData.xpEarned}
+          currentLevel={celebrationData.newLevel}
+          leveledUp={celebrationData.leveledUp}
+          resourcesEarned={celebrationData.resourcesEarned}
+          newlyUnlockedBuildings={celebrationData.newlyUnlockedBuildings}
+          onDismiss={() => setShowCelebration(false)}
+        />
+      </LinearGradient>
+    );
+  }
+
   return (
     <LinearGradient
       colors={colors.gradient.background}
@@ -120,7 +221,15 @@ export default function TimerScreen() {
             <Text style={styles.greeting}>Focus Time 🌱</Text>
             <Text style={styles.levelBadge}>Level {currentLevel}</Text>
           </View>
-          <Ionicons name="settings-outline" size={28} color={colors.text} />
+          <View style={styles.headerActions}>
+            <TouchableOpacity
+              onPress={() => setFocusMode(true)}
+              style={styles.focusModeToggle}
+            >
+              <Ionicons name="expand-outline" size={20} color={colors.text} />
+              <Text style={styles.focusModeToggleText}>Focus</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.timerSection}>
@@ -284,5 +393,108 @@ const styles = StyleSheet.create({
   xpBarFill: {
     height: '100%',
     borderRadius: 5,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  focusModeToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 6,
+    backgroundColor: 'rgba(196, 232, 225, 0.2)',
+    borderRadius: 12,
+  },
+  focusModeToggleText: {
+    ...typography.caption,
+    color: colors.text,
+    fontWeight: '600',
+  },
+  focusModeContainer: {
+    flex: 1,
+  },
+  focusModeSafeArea: {
+    flex: 1,
+    paddingHorizontal: spacing.lg,
+  },
+  focusModeHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: spacing.md,
+  },
+  focusBrandText: {
+    ...typography.body,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
+  focusModeCenter: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: -60,
+  },
+  focusModeTimerContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusModeTimer: {
+    fontSize: 72,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    letterSpacing: 4,
+  },
+  focusModeLabel: {
+    ...typography.body,
+    color: 'rgba(255, 255, 255, 0.6)',
+    marginTop: spacing.sm,
+    fontSize: 16,
+  },
+  focusModeControls: {
+    alignItems: 'center',
+    paddingBottom: spacing.xl,
+  },
+  resourcePreview: {
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    backgroundColor: 'rgba(196, 232, 225, 0.15)',
+    borderRadius: 16,
+    marginBottom: spacing.lg,
+  },
+  resourcePreviewText: {
+    ...typography.body,
+    color: '#5FD3D3',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  focusPauseButton: {
+    width: width - spacing.xl * 2,
+    paddingVertical: spacing.lg,
+    backgroundColor: 'rgba(95, 211, 211, 0.2)',
+    borderRadius: 16,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#5FD3D3',
+  },
+  focusPauseText: {
+    ...typography.headline,
+    color: '#5FD3D3',
+    fontWeight: '700',
+    fontSize: 18,
+    letterSpacing: 2,
+  },
+  focusResetButton: {
+    marginTop: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  focusResetText: {
+    ...typography.body,
+    color: 'rgba(255, 255, 255, 0.5)',
+    fontSize: 14,
   },
 });
