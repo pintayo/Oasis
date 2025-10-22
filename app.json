@@ -1,29 +1,29 @@
 {
   "expo": {
-    "name": "FocusScape",
-    "slug": "focusscape",
+    "name": "Oasis",
+    "slug": "oasis-study-partner",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#5FD3D3"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.focusscape.app"
+      "bundleIdentifier": "com.oasis.studypartner"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#5FD3D3"
       },
-      "package": "com.focusscape.app"
+      "package": "com.oasis.studypartner"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -34,10 +34,11 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#ffffff"
+          "color": "#5FD3D3"
         }
       ]
     ],
-    "scheme": "focusscape"
+    "scheme": "oasis",
+    "description": "Your Beautiful Study Companion That Grows With You"
   }
 }

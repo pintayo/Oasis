@@ -1,0 +1,123 @@
+YES, let's do the HYBRID approach (exactly what you recommended).
+
+HERE'S THE BUILD PLAN:
+
+PHASE 1: CELEBRATION ANIMATIONS + REBRAND (Priority 1 - This Week)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. REBRAND TO "OASIS - STUDY PARTNER"
+   - Change app name: FocusScape → Oasis
+   - Update all text: "Build your island" → "Grow your oasis"
+   - Update tagline in app.json + all screens
+   - Update app.json: name: "Oasis", displayName: "Oasis - Study Partner"
+
+2. TURQUOISE COLOR REBRAND (Quick visual win)
+   - Update theme colors everywhere:
+     Light mode: Primary #5FD3D3 (turquoise), Secondary #C4E8E1 (sage), Text #2C3E50
+     Dark mode: Primary #5FD3D3 (neon), Background #1A1F2E, Text #FFFFFF
+   - Timer ring: Change to turquoise
+   - Buttons: Turquoise backgrounds
+   - Progress bar: Turquoise gradient
+   - Confetti in celebration: Turquoise + dusty rose (#F0C8C8)
+
+3. 10-SECOND CELEBRATION ANIMATION (Our retention hook)
+   This is what makes users want to do another session immediately.
+   
+   When timer hits 00:00:
+   
+   [0ms] Haptic pulse + "ding!" sound
+   [100ms] Confetti burst (use existing confetti, just turquoise colors)
+         80 particles, turquoise + rose, gravity + wind
+         Duration: 1.5s fade-out
+   
+   [300ms] "+100 Wood +50 Stone +20 Coins" bounces in
+          Font: 60pt, bold, turquoise, white glow
+          Animation: Spring bounce (0 → 1.2 → 1 scale)
+          Duration: Visible 2s
+   
+   [1000ms] Level up check
+           If level gained: "LEVEL 17!" modal
+           Gold flash background
+           Level counter animation: 16 → 17
+           Chime sound
+           Duration: 1.5s
+   
+   [1500ms] Building unlock check (if applicable)
+           "🏠 HOUSE UNLOCKED!" modal
+           Building preview
+           Duration: 2s
+   
+   [3000ms] Island glow (subtle, white)
+           Duration: 1s
+   
+   [5000ms] Auto-transition back to island view
+           User can tap to skip
+
+   Implementation:
+   - Keep using current confetti library (don't add new deps)
+   - Use Reanimated V3 spring animations (we already have it)
+   - Add React Native Sound for audio (small, worth it)
+   - Celebrate on current 2D island (no 3D needed yet)
+
+4. TEST & POLISH
+   - Make sure animations feel REWARDING (key metric)
+   - Test on iPhone 11+ (30fps target)
+   - Dark + light mode both look beautiful
+   - No crashes or memory leaks
+
+TIMELINE: 3-4 days (not 8)
+
+RESULT: Beautiful, rewarding celebration that drives retention
+Plus turquoise rebrand = fresh visual identity
+Plus new name = clear positioning ("Study Partner")
+
+═══════════════════════════════════════════════════════════════
+
+PHASE 2: 3D ISLAND (After Phase 1 is perfect - Early November)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Once we validate Phase 1 works + users love it:
+- If D7 retention > 35%: Build 3D island with Babylon.js
+- If retention < 35%: Fix 2D fundamentals first
+- Babylon.js will require custom dev client (eas build)
+- But we'll have user data to justify the effort
+
+So:
+- Keep Expo Go compatibility for NOW
+- Phase 1 ready to launch in 3-4 days
+- Get 1-5K real users
+- Check retention data
+- Then decide on 3D
+
+═══════════════════════════════════════════════════════════════
+
+DEPENDENCIES TO ADD:
+- react-native-sound (audio for celebration)
+- That's it. Keep everything else.
+
+KEEP:
+- Zustand (state management)
+- Expo Router (navigation)
+- AsyncStorage (offline)
+- Reanimated V3 (animations)
+- SVG island (for now)
+- All existing features
+
+CHANGE:
+- Rebrand: Colors + name + text
+- Celebration: 10-second sequence with sound/confetti/level-up
+- That's it for Phase 1
+
+TIMELINE:
+- Days 1-2: Rebrand + colors
+- Days 2-3: Celebration animations
+- Days 3-4: Testing + polish
+- Ready to submit App Store by Day 4
+
+Then:
+- Launch (Week of Nov 10)
+- Get real users
+- Check retention data
+- Phase 2 3D island decision in mid-November
+
+Does this match what you recommended? Let's do it this way.

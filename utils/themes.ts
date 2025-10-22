@@ -3,13 +3,13 @@ import { Theme } from '../types';
 export const THEMES: Theme[] = [
   {
     id: 'default',
-    name: 'Forest Dawn',
+    name: 'Turquoise Oasis',
     unlockLevel: 1,
     colors: {
-      primary: '#4CAF50',
-      secondary: '#81C784',
-      background: '#E8F5E9',
-      accent: '#2E7D32',
+      primary: '#5FD3D3',
+      secondary: '#C4E8E1',
+      background: '#F5F5F0',
+      accent: '#F0C8C8',
     },
     isPremium: false,
   },
