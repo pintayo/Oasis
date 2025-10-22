@@ -187,13 +187,10 @@ const styles = StyleSheet.create({
   },
   title: {
     ...typography.title,
-    color: colors.text,
     fontWeight: '700',
   },
   subtitle: {
     ...typography.body,
-    color: colors.text,
-    opacity: 0.7,
     marginTop: 4,
   },
   resourcesCard: {
@@ -216,7 +213,6 @@ const styles = StyleSheet.create({
   },
   resourceValue: {
     ...typography.body,
-    color: colors.text,
     fontWeight: '700',
   },
   islandContainer: {
@@ -229,7 +225,6 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     ...typography.headline,
-    color: colors.text,
     fontWeight: '600',
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.sm,
@@ -252,7 +247,7 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   buildingCardSelected: {
-    borderColor: colors.primary,
+    borderColor: '#5FD3D3',
     backgroundColor: 'rgba(196, 232, 225, 0.3)',
   },
   buildingCardDisabled: {
@@ -264,7 +259,6 @@ const styles = StyleSheet.create({
   },
   buildingName: {
     ...typography.body,
-    color: colors.text,
     fontWeight: '600',
     marginBottom: spacing.xs,
   },
@@ -273,12 +267,10 @@ const styles = StyleSheet.create({
   },
   costText: {
     ...typography.caption,
-    color: colors.text,
     textAlign: 'center',
   },
   tapHint: {
     ...typography.caption,
-    color: colors.primary,
     fontWeight: '600',
     marginTop: spacing.xs,
   },
@@ -288,9 +280,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     ...typography.body,
-    color: colors.text,
     textAlign: 'center',
-    opacity: 0.7,
   },
   lockedSection: {
     paddingBottom: spacing.lg,
@@ -333,12 +323,11 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: '100%',
-    backgroundColor: colors.primary,
+    backgroundColor: '#5FD3D3',
     borderRadius: 3,
   },
   progressText: {
     ...typography.caption,
-    color: colors.text,
     marginTop: 4,
     fontSize: 10,
   },
