@@ -6,9 +6,12 @@ import { useStore } from '../../store/useStore';
 import IsometricIsland from '../../components/IsometricIsland';
 import BuildingSprite from '../../components/BuildingSprite';
 import { BUILDINGS } from '../../utils/buildings';
-import { colors, typography, spacing } from '../../utils/designSystem';
+import { getColors, typography, spacing } from '../../utils/designSystem';
+import { useDarkMode } from '../../utils/useDarkMode';
 
 export default function IslandScreen() {
+  const isDark = useDarkMode();
+  const colors = getColors(isDark);
   const { island, progress, placeBuilding } = useStore();
   const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
 
@@ -44,22 +47,22 @@ export default function IslandScreen() {
     >
       <SafeAreaView style={styles.safeArea} edges={['top']}>
         <View style={styles.header}>
-          <Text style={styles.title}>Your Island</Text>
-          <Text style={styles.subtitle}>Level {currentLevel}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Your Island</Text>
+          <Text style={[styles.subtitle, { color: colors.text, opacity: 0.7 }]}>Level {currentLevel}</Text>
         </View>
 
-        <View style={styles.resourcesCard}>
+        <View style={[styles.resourcesCard, { backgroundColor: isDark ? colors.bgAccent : 'rgba(255, 255, 255, 0.9)' }]}>
           <View style={styles.resourceItem}>
             <Text style={styles.resourceEmoji}>🪵</Text>
-            <Text style={styles.resourceValue}>{island.resources.wood}</Text>
+            <Text style={[styles.resourceValue, { color: colors.text }]}>{island.resources.wood}</Text>
           </View>
           <View style={styles.resourceItem}>
             <Text style={styles.resourceEmoji}>🪨</Text>
-            <Text style={styles.resourceValue}>{island.resources.stone}</Text>
+            <Text style={[styles.resourceValue, { color: colors.text }]}>{island.resources.stone}</Text>
           </View>
           <View style={styles.resourceItem}>
             <Text style={styles.resourceEmoji}>🪙</Text>
-            <Text style={styles.resourceValue}>{island.resources.coins}</Text>
+            <Text style={[styles.resourceValue, { color: colors.text }]}>{island.resources.coins}</Text>
           </View>
         </View>
 
@@ -73,7 +76,7 @@ export default function IslandScreen() {
 
         {availableBuildings.length > 0 && (
           <View style={styles.buildingsSection}>
-            <Text style={styles.sectionTitle}>Available Buildings</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Available Buildings</Text>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -91,21 +94,22 @@ export default function IslandScreen() {
                     key={building.id}
                     style={[
                       styles.buildingCard,
-                      selectedBuilding === building.id && styles.buildingCardSelected,
+                      { backgroundColor: isDark ? colors.bgAccent : '#fff' },
+                      selectedBuilding === building.id && { borderColor: colors.primary, borderWidth: 3 },
                       !canAfford && styles.buildingCardDisabled,
                     ]}
                     onPress={() => canAfford && handleBuildingSelect(building.id)}
                     disabled={!canAfford}
                   >
                     <Text style={styles.buildingEmoji}>{building.emoji}</Text>
-                    <Text style={styles.buildingName}>{building.name}</Text>
+                    <Text style={[styles.buildingName, { color: colors.text }]}>{building.name}</Text>
                     <View style={styles.costContainer}>
-                      <Text style={styles.costText}>
+                      <Text style={[styles.costText, { color: colors.text, opacity: 0.7 }]}>
                         🪵 {building.cost.wood} 🪨 {building.cost.stone} 🪙 {building.cost.coins}
                       </Text>
                     </View>
                     {selectedBuilding === building.id && (
-                      <Text style={styles.tapHint}>Tap island to place</Text>
+                      <Text style={[styles.tapHint, { color: colors.primary }]}>Tap island to place</Text>
                     )}
                   </TouchableOpacity>
                 );
@@ -116,13 +120,13 @@ export default function IslandScreen() {
 
         {availableBuildings.length === 0 && (
           <View style={styles.emptyState}>
-            <Text style={styles.emptyText}>Complete focus sessions to unlock buildings! 🌱</Text>
+            <Text style={[styles.emptyText, { color: colors.text, opacity: 0.6 }]}>Complete focus sessions to unlock buildings! 🌱</Text>
           </View>
         )}
 
         {lockedBuildings.length > 0 && (
           <View style={styles.lockedSection}>
-            <Text style={styles.sectionTitle}>Coming Soon 🔒</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Coming Soon 🔒</Text>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -136,25 +140,25 @@ export default function IslandScreen() {
                 return (
                   <View
                     key={building.id}
-                    style={[styles.buildingCard, styles.lockedCard]}
+                    style={[styles.buildingCard, styles.lockedCard, { backgroundColor: isDark ? colors.bgAccent : 'rgba(255, 255, 255, 0.5)' }]}
                   >
                     <Text style={styles.lockedEmoji}>{building.emoji}</Text>
-                    <Text style={styles.buildingName}>{building.name}</Text>
+                    <Text style={[styles.buildingName, { color: colors.text }]}>{building.name}</Text>
                     
-                    <View style={styles.lockBadge}>
+                    <View style={[styles.lockBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)' }]}>
                       <Text style={styles.lockIcon}>🔒</Text>
-                      <Text style={styles.lockText}>Level {building.unlockLevel}</Text>
+                      <Text style={[styles.lockText, { color: colors.text, opacity: 0.6 }]}>Level {building.unlockLevel}</Text>
                     </View>
 
-                    <View style={styles.progressBarContainer}>
-                      <View style={[styles.progressBar, { width: `${progress}%` }]} />
+                    <View style={[styles.progressBarContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)' }]}>
+                      <View style={[styles.progressBar, { width: `${progress}%`, backgroundColor: colors.primary }]} />
                     </View>
-                    <Text style={styles.progressText}>
+                    <Text style={[styles.progressText, { color: colors.text, opacity: 0.7 }]}>
                       {levelsToGo > 0 ? `${levelsToGo} levels to go` : 'Ready to unlock!'}
                     </Text>
 
                     <View style={styles.costContainer}>
-                      <Text style={[styles.costText, styles.lockedCostText]}>
+                      <Text style={[styles.costText, { color: colors.text, opacity: 0.5 }]}>
                         🪵 {building.cost.wood} 🪨 {building.cost.stone} 🪙 {building.cost.coins}
                       </Text>
                     </View>

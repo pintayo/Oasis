@@ -9,13 +9,16 @@ import SimpleTimerRing from '../../components/SimpleTimerRing';
 import SimpleTree from '../../components/SimpleTree';
 import SimpleButton from '../../components/SimpleButton';
 import SimpleCelebration from '../../components/SimpleCelebration';
-import { colors, typography, spacing } from '../../utils/designSystem';
+import { getColors, typography, spacing } from '../../utils/designSystem';
+import { useDarkMode } from '../../utils/useDarkMode';
 import { Ionicons } from '@expo/vector-icons';
 
 const { width, height } = Dimensions.get('window');
 
 export default function TimerScreen() {
   const router = useRouter();
+  const isDark = useDarkMode();
+  const colors = getColors(isDark);
   const {
     progress,
     timerState,
@@ -218,16 +221,16 @@ export default function TimerScreen() {
       <SafeAreaView style={styles.safeArea} edges={['top']}>
         <View style={styles.header}>
           <View>
-            <Text style={styles.greeting}>Focus Time 🌱</Text>
-            <Text style={styles.levelBadge}>Level {currentLevel}</Text>
+            <Text style={[styles.greeting, { color: colors.text }]}>Focus Time 🌱</Text>
+            <Text style={[styles.levelBadge, { color: colors.text }]}>Level {currentLevel}</Text>
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity
               onPress={() => setFocusMode(true)}
-              style={styles.focusModeToggle}
+              style={[styles.focusModeToggle, { backgroundColor: isDark ? colors.bgAccent : 'rgba(255, 255, 255, 0.8)' }]}
             >
               <Ionicons name="expand-outline" size={20} color={colors.text} />
-              <Text style={styles.focusModeToggleText}>Focus</Text>
+              <Text style={[styles.focusModeToggleText, { color: colors.text }]}>Focus</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -241,8 +244,8 @@ export default function TimerScreen() {
               isPulsing={isPulsing}
             />
             <View style={styles.timerTextContainer}>
-              <Text style={styles.timerText}>{formatTime(timerState.timeRemaining)}</Text>
-              <Text style={styles.timerLabel}>
+              <Text style={[styles.timerText, { color: colors.text }]}>{formatTime(timerState.timeRemaining)}</Text>
+              <Text style={[styles.timerLabel, { color: colors.text }]}>
                 {timerState.isRunning && !timerState.isPaused ? 'Focusing...' : 'Ready'}
               </Text>
             </View>
@@ -276,7 +279,7 @@ export default function TimerScreen() {
 
         <View style={styles.xpBar}>
           <View style={styles.xpBarHeader}>
-            <Text style={styles.xpText}>{currentXPInLevel} / 100 XP</Text>
+            <Text style={[styles.xpText, { color: colors.text }]}>{currentXPInLevel} / 100 XP</Text>
           </View>
           <View style={styles.xpBarBg}>
             <LinearGradient
