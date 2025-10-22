@@ -1,0 +1,102 @@
+Build a 3D island progression system for FocusScape (Expo SDK 51).
+
+CORE MECHANIC:
+- User focuses → 3D island grows with resources
+- Resources build structures (Campfire, Tent, House, Farm, etc.)
+- Unlock animal companions at milestones (Dog at Level 25, Horse at Level 40)
+- Every 5 levels = new structure unlocked + visible world transformation
+
+3D RENDERING:
+- Use Babylon.js (mobile-optimized) or React Three Fiber
+- Performance target: 30fps on iPhone 11+
+- Total world size: < 50MB
+- Isometric or low-angle camera view
+- Minimize draw calls using LOD (Level of Detail)
+
+ISLAND PROGRESSION:
+Level 1-4: Bare island + first trees
+Level 5: Campfire 🔥 unlocked
+Level 10: Tent ⛺ unlocked
+Level 15: House 🏠 unlocked
+Level 20: Farm 🌾 unlocked
+Level 25: DOG companion 🐕 (first animal interaction)
+Level 30: Bridge to new island 🌉
+Level 35: Well 💧 unlocked
+Level 40: Horse 🐴 unlocked
+Level 50: Lighthouse 🗼 (legendary)
+
+RESOURCE SYSTEM:
+- Per 25-min focus: 20 wood + 10 stone + 5 coins
+- Buildings cost resources (e.g., House = 100 wood + 50 stone + 10 coins)
+- Resources visible in UI (top right)
+- No grind: Players earn enough to build next structure after ~3 sessions
+
+ANIMAL COMPANION SYSTEM:
+- Dog (Level 25):
+  * Visible on island, walks around
+  * Tap to pet (plays animation)
+  * Daily reminder: "Max misses you! 🐕"
+  * Guilt mechanic: If missed days, dog looks sad
+  * Happiness meter (track daily interactions)
+- Horse (Level 40): Similar system, different behavior
+
+SCREENS TO BUILD:
+1. HOME - 3D ISLAND VIEW
+   - 3D viewport (60% of screen)
+   - START FOCUS button
+   - Quick stats: Wood/Stone/Coins/Level/Streak
+   - Pinch to zoom, drag to pan
+
+2. BUILD SCREEN
+   - 3D island (50%)
+   - Carousel of placeable buildings
+   - Tap island + tap building = place structure
+   - Show cost + resource availability
+
+3. PETS SCREEN
+   - Large 3D pet model (40% of screen)
+   - Pet stats + happiness
+   - Tap to interact (animation trigger)
+   - Next companion unlock progress
+
+4. THEMES SCREEN
+   - Preview premium island themes (locked with blur)
+   - Premium unlock at Level 8
+
+ANIMATIONS (60fps):
+- Tree placement: Spring scale 0→1.2→1 (500ms)
+- Dog interaction: Play animation + happiness increase (600ms)
+- Building placement: Ghost → solid fade (200ms) + construction anim (1.5s)
+- Island unlock: Bridge extends (1s) + confetti (3s total)
+
+TIMER SCREEN (INTEGRATED):
+- Small 3D viewport in background (low-detail mode)
+- Show island while timer counts
+- Every 5 min: Tree grows visually
+- On completion: New tree planted + resources awarded
+
+COLOR PALETTE (Keep Current):
+- Background: Soft white #F5F5F0 → Sage #E8F0E8
+- Trees/structures: Mint #C4E8E1, sage greens
+- Water: Soft blue
+- Dog: Brown tones
+- UI: Soft navy #2C3E50
+
+TESTING REQUIREMENTS:
+- 30fps minimum on iPhone 11+
+- All animations smooth + responsive
+- Resource economy balanced (no inflation)
+- Dog mechanics feel emotionally engaging
+- Premium paywall works at Level 8
+
+BUILD ORDER (Priority):
+1. 3D scene setup + island terrain (1-2 days)
+2. Tree model + placement mechanics (1 day)
+3. Building models + placement system (1-2 days)
+4. Dog model + interaction animations (1 day)
+5. Resource economy + progression logic (1 day)
+6. Timer integration + focus session rewards (1 day)
+7. Animation polish + performance optimization (1 day)
+8. Dark mode + final testing (0.5 days)
+
+TARGET: Ship 3D island in 7-10 days, ready for beta testing.
