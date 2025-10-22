@@ -1,0 +1,242 @@
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useStore } from '../../store/useStore';
+import IsometricIsland from '../../components/IsometricIsland';
+import BuildingSprite from '../../components/BuildingSprite';
+import { BUILDINGS } from '../../utils/buildings';
+import { colors, typography, spacing } from '../../utils/designSystem';
+
+export default function IslandScreen() {
+  const { island, progress, placeBuilding } = useStore();
+  const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
+
+  const currentLevel = progress?.currentLevel || 1;
+
+  const availableBuildings = Object.values(BUILDINGS).filter(
+    building => island.unlockedBuildings.includes(building.id)
+  );
+
+  const handleBuildingSelect = (buildingId: string) => {
+    setSelectedBuilding(selectedBuilding === buildingId ? null : buildingId);
+  };
+
+  const handleGridTap = (gridX: number, gridY: number) => {
+    if (selectedBuilding) {
+      const success = placeBuilding(selectedBuilding, gridX, gridY);
+      if (success) {
+        setSelectedBuilding(null);
+      }
+    }
+  };
+
+  return (
+    <LinearGradient
+      colors={colors.gradient.background}
+      style={styles.container}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+    >
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Your Island</Text>
+          <Text style={styles.subtitle}>Level {currentLevel}</Text>
+        </View>
+
+        <View style={styles.resourcesCard}>
+          <View style={styles.resourceItem}>
+            <Text style={styles.resourceEmoji}>🪵</Text>
+            <Text style={styles.resourceValue}>{island.resources.wood}</Text>
+          </View>
+          <View style={styles.resourceItem}>
+            <Text style={styles.resourceEmoji}>🪨</Text>
+            <Text style={styles.resourceValue}>{island.resources.stone}</Text>
+          </View>
+          <View style={styles.resourceItem}>
+            <Text style={styles.resourceEmoji}>🪙</Text>
+            <Text style={styles.resourceValue}>{island.resources.coins}</Text>
+          </View>
+        </View>
+
+        <View style={styles.islandContainer}>
+          <IsometricIsland
+            onGridTap={handleGridTap}
+            placedBuildings={island.placedBuildings}
+            level={currentLevel}
+          />
+        </View>
+
+        {availableBuildings.length > 0 && (
+          <View style={styles.buildingsSection}>
+            <Text style={styles.sectionTitle}>Available Buildings</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.buildingsScroll}
+              contentContainerStyle={styles.buildingsContent}
+            >
+              {availableBuildings.map((building) => {
+                const canAfford = 
+                  island.resources.wood >= building.cost.wood &&
+                  island.resources.stone >= building.cost.stone &&
+                  island.resources.coins >= building.cost.coins;
+
+                return (
+                  <TouchableOpacity
+                    key={building.id}
+                    style={[
+                      styles.buildingCard,
+                      selectedBuilding === building.id && styles.buildingCardSelected,
+                      !canAfford && styles.buildingCardDisabled,
+                    ]}
+                    onPress={() => canAfford && handleBuildingSelect(building.id)}
+                    disabled={!canAfford}
+                  >
+                    <Text style={styles.buildingEmoji}>{building.emoji}</Text>
+                    <Text style={styles.buildingName}>{building.name}</Text>
+                    <View style={styles.costContainer}>
+                      <Text style={styles.costText}>
+                        🪵 {building.cost.wood} 🪨 {building.cost.stone} 🪙 {building.cost.coins}
+                      </Text>
+                    </View>
+                    {selectedBuilding === building.id && (
+                      <Text style={styles.tapHint}>Tap island to place</Text>
+                    )}
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+          </View>
+        )}
+
+        {availableBuildings.length === 0 && (
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyText}>Complete focus sessions to unlock buildings! 🌱</Text>
+          </View>
+        )}
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  header: {
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+  },
+  title: {
+    ...typography.title,
+    color: colors.text,
+    fontWeight: '700',
+  },
+  subtitle: {
+    ...typography.body,
+    color: colors.text,
+    opacity: 0.7,
+    marginTop: 4,
+  },
+  resourcesCard: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: spacing.lg,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    marginHorizontal: spacing.lg,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderRadius: 16,
+    marginBottom: spacing.md,
+  },
+  resourceItem: {
+    alignItems: 'center',
+  },
+  resourceEmoji: {
+    fontSize: 24,
+    marginBottom: 4,
+  },
+  resourceValue: {
+    ...typography.body,
+    color: colors.text,
+    fontWeight: '700',
+  },
+  islandContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buildingsSection: {
+    paddingBottom: spacing.lg,
+  },
+  sectionTitle: {
+    ...typography.headline,
+    color: colors.text,
+    fontWeight: '600',
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.sm,
+  },
+  buildingsScroll: {
+    maxHeight: 160,
+  },
+  buildingsContent: {
+    paddingHorizontal: spacing.lg,
+    gap: spacing.md,
+  },
+  buildingCard: {
+    width: 140,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    borderRadius: 16,
+    padding: spacing.md,
+    alignItems: 'center',
+    marginRight: spacing.md,
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  buildingCardSelected: {
+    borderColor: colors.primary,
+    backgroundColor: 'rgba(196, 232, 225, 0.3)',
+  },
+  buildingCardDisabled: {
+    opacity: 0.5,
+  },
+  buildingEmoji: {
+    fontSize: 36,
+    marginBottom: spacing.sm,
+  },
+  buildingName: {
+    ...typography.body,
+    color: colors.text,
+    fontWeight: '600',
+    marginBottom: spacing.xs,
+  },
+  costContainer: {
+    marginTop: spacing.xs,
+  },
+  costText: {
+    ...typography.caption,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  tapHint: {
+    ...typography.caption,
+    color: colors.primary,
+    fontWeight: '600',
+    marginTop: spacing.xs,
+  },
+  emptyState: {
+    padding: spacing.xl,
+    alignItems: 'center',
+  },
+  emptyText: {
+    ...typography.body,
+    color: colors.text,
+    textAlign: 'center',
+    opacity: 0.7,
+  },
+});

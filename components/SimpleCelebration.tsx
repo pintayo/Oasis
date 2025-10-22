@@ -17,6 +17,8 @@ interface SimpleCelebrationProps {
   xpEarned: number;
   currentLevel: number;
   leveledUp: boolean;
+  resourcesEarned?: { wood: number; stone: number; coins: number };
+  newlyUnlockedBuildings?: string[];
   onDismiss: () => void;
 }
 
@@ -25,6 +27,8 @@ export default function SimpleCelebration({
   xpEarned,
   currentLevel,
   leveledUp,
+  resourcesEarned,
+  newlyUnlockedBuildings = [],
   onDismiss,
 }: SimpleCelebrationProps) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -84,6 +88,21 @@ export default function SimpleCelebration({
               {leveledUp ? `Level ${currentLevel}!` : 'Session Complete!'}
             </Text>
             <Text style={styles.xpText}>+{xpEarned} XP</Text>
+            
+            {resourcesEarned && (
+              <View style={styles.resourcesContainer}>
+                <Text style={styles.resourceText}>🪵 +{resourcesEarned.wood}</Text>
+                <Text style={styles.resourceText}>🪨 +{resourcesEarned.stone}</Text>
+                <Text style={styles.resourceText}>🪙 +{resourcesEarned.coins}</Text>
+              </View>
+            )}
+            
+            {newlyUnlockedBuildings.length > 0 && (
+              <Text style={styles.unlockText}>
+                🎁 New building unlocked!
+              </Text>
+            )}
+            
             {leveledUp && <Text style={styles.subtitle}>Keep growing! 🌱</Text>}
           </LinearGradient>
         </Animated.View>
@@ -128,5 +147,21 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginTop: spacing.sm,
     opacity: 0.8,
+  },
+  resourcesContainer: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    marginTop: spacing.sm,
+  },
+  resourceText: {
+    ...typography.body,
+    color: colors.text,
+    fontWeight: '600',
+  },
+  unlockText: {
+    ...typography.body,
+    color: colors.primary,
+    fontWeight: '600',
+    marginTop: spacing.sm,
   },
 });

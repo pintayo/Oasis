@@ -17,25 +17,29 @@ FocusScape is a gamified productivity timer mobile app that combines Pomodoro-st
 ```
 app/
 ├── (tabs)/          # Tab navigation screens
-│   ├── index.tsx    # Timer screen with world visualization
+│   ├── index.tsx    # Timer screen with tree visualization
+│   ├── island.tsx   # Island view with building placement
 │   ├── progress.tsx # Stats, XP, streaks, themes
 │   ├── settings.tsx # Timer settings and theme selection
-│   └── _layout.tsx  # Tab navigation layout
+│   └── _layout.tsx  # Tab navigation layout (4 tabs)
 ├── _layout.tsx      # Root layout with notifications
 components/
 ├── SimpleTimerRing.tsx  # Timer ring with gradient progress (React Native Animated)
 ├── SimpleTree.tsx       # Tree growth stages with opacity animations
 ├── SimpleButton.tsx     # Pressable button with scale animation
-└── SimpleCelebration.tsx # Celebration modal with fade and auto-dismiss
+├── SimpleCelebration.tsx # Celebration modal with resources & unlocks
+├── IsometricIsland.tsx  # SVG isometric island grid with tap-to-place
+└── BuildingSprite.tsx   # SVG sprites for 7 building types
 store/
-└── useStore.ts      # Zustand global state (user, progress, timer)
+└── useStore.ts      # Zustand global state (user, progress, timer, island)
 utils/
 ├── xpSystem.ts      # XP calculation and level progression logic
 ├── streakSystem.ts  # Daily streak tracking logic
 ├── themes.ts        # Theme definitions and unlock logic
+├── buildings.ts     # Building definitions, costs, unlock levels
 └── supabase.ts      # Supabase client and API functions
 types/
-└── index.ts         # TypeScript type definitions
+└── index.ts         # TypeScript type definitions (includes island types)
 ```
 
 ## Core Features Implemented
@@ -46,19 +50,31 @@ types/
 - Visual progress ring animation
 - Haptic feedback on interactions
 - Pulse animation during active sessions
+- Tree growth visualization during focus
 
 ### 2. XP & Level System
 - 10 XP earned per minute of focused time
 - 100 XP required per level (Level 1 = 0-99 XP, Level 2 = 100-199 XP, etc.)
 - Progress bar showing XP progress in current level
-- Level-up celebration modal with trophy animation
+- Level-up celebration modal with resources & unlocks
 
-### 3. Visual World Evolution
-- Dynamic background based on selected theme
-- Mountains in background for depth
-- Trees that multiply as user levels up (2 per level, max 10)
-- Buildings unlock at Level 5+ (1 per 3 levels, max 5)
-- All visuals adapt to theme colors
+### 3. Island Progression System (Phase 1 - 2D SVG)
+- **Isometric island view** with grid-based building placement
+- **Resource economy**: Earn wood, stone, and coins from focus sessions
+  - Per 25-min focus: 20 wood + 10 stone + 5 coins
+- **7 Buildings unlock by level**:
+  - Level 5: Campfire 🔥 (30 wood, 10 stone, 5 coins)
+  - Level 10: Tent ⛺ (60 wood, 20 stone, 10 coins)
+  - Level 15: House 🏠 (100 wood, 50 stone, 20 coins)
+  - Level 20: Farm 🌾 (80 wood, 30 stone, 25 coins)
+  - Level 30: Bridge 🌉 (150 wood, 100 stone, 50 coins)
+  - Level 35: Well 💧 (50 wood, 80 stone, 30 coins)
+  - Level 50: Lighthouse 🗼 (200 wood, 150 stone, 100 coins)
+- **Tap-to-place mechanics**: Select building → tap island grid → place
+- **Companions** (placeholders for future):
+  - Level 25: Dog 🐕 unlocked
+  - Level 40: Horse 🐴 unlocked
+- **Visual feedback**: Resources displayed in celebration modal + Island screen
 
 ### 4. Theme System
 - 4 themes total: Forest Dawn (default), Ocean Breeze, Golden Sunset, Midnight Sky
@@ -76,7 +92,7 @@ types/
 ### 6. Offline Functionality
 - All data stored locally with AsyncStorage
 - Timer works completely offline
-- User, progress, and sessions persist across app restarts
+- User, progress, island state, and sessions persist across app restarts
 - Supabase sync optional (app works without it)
 
 ### 7. Premium Structure
@@ -91,9 +107,12 @@ types/
 - `progress`: Total XP, level, unlocked themes, premium status
 - `timerState`: Duration, time remaining, running/paused status
 - `selectedTheme`: Current theme ID
-- `completeSession()`: Awards XP, updates level, updates streak
-- `loadLocalData()`: Restores state from AsyncStorage
-- `saveLocalData()`: Persists state to AsyncStorage
+- `island`: Resources (wood/stone/coins), placed buildings, unlocked buildings, companions
+- `completeSession()`: Awards XP + resources, updates level, unlocks buildings, updates streak
+- `placeBuilding()`: Deducts resources and places building on island grid
+- `interactWithCompanion()`: Increases companion happiness (dog, horse)
+- `loadLocalData()`: Restores state from AsyncStorage (includes island)
+- `saveLocalData()`: Persists state to AsyncStorage (includes island)
 
 ## Supabase Integration (Optional)
 
@@ -154,6 +173,16 @@ None currently set. Users can customize:
 - Theme selection (unlock by leveling up)
 
 ## Recent Changes
+- **Oct 22, 2025**: Phase 1 - 2D SVG Island Progression System
+  - Built isometric island view with 8x8 grid and tap-to-place mechanics
+  - Implemented resource economy (wood, stone, coins from focus sessions)
+  - Created 7 SVG building sprites (Campfire, Tent, House, Farm, Bridge, Well, Lighthouse)
+  - Building unlock progression tied to levels (5/10/15/20/30/35/50)
+  - Companion unlock system (Dog at 25, Horse at 40) - placeholders for Phase 2
+  - New Island tab in navigation with resource display and building carousel
+  - Celebration modal now shows resources earned + building unlocks
+  - Island state persisted with AsyncStorage (buildings, resources, companions)
+  - All animations use basic React Native Animated API (Expo Go compatible)
 - **Oct 22, 2025**: Simplified Expo Go SDK 54 Compatible Version
   - Upgraded to Expo SDK 54 for iOS Expo Go compatibility
   - Replaced Reanimated with React Native Animated API

@@ -28,6 +28,8 @@ export default function TimerScreen() {
     xpEarned: 0,
     leveledUp: false,
     newLevel: 1,
+    resourcesEarned: { wood: 0, stone: 0, coins: 0 },
+    newlyUnlockedBuildings: [] as string[],
   });
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -74,6 +76,8 @@ export default function TimerScreen() {
       xpEarned: result.xpEarned,
       leveledUp: result.leveledUp,
       newLevel: result.newLevel,
+      resourcesEarned: result.resourcesEarned,
+      newlyUnlockedBuildings: result.newlyUnlockedBuildings,
     });
     setShowCelebration(true);
   };
@@ -180,6 +184,8 @@ export default function TimerScreen() {
           xpEarned={celebrationData.xpEarned}
           currentLevel={celebrationData.newLevel}
           leveledUp={celebrationData.leveledUp}
+          resourcesEarned={celebrationData.resourcesEarned}
+          newlyUnlockedBuildings={celebrationData.newlyUnlockedBuildings}
           onDismiss={() => setShowCelebration(false)}
         />
       </SafeAreaView>

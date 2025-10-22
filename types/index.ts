@@ -43,3 +43,32 @@ export interface Theme {
   };
   isPremium: boolean;
 }
+
+export interface Resources {
+  wood: number;
+  stone: number;
+  coins: number;
+}
+
+export interface PlacedBuilding {
+  id: string;
+  buildingType: string;
+  gridX: number;
+  gridY: number;
+  placedAt: Date;
+}
+
+export interface Companion {
+  type: 'dog' | 'horse';
+  name: string;
+  happiness: number;
+  lastInteraction: Date | null;
+  unlocked: boolean;
+}
+
+export interface IslandState {
+  resources: Resources;
+  placedBuildings: PlacedBuilding[];
+  unlockedBuildings: string[];
+  companions: Companion[];
+}
