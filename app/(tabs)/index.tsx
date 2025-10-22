@@ -3,11 +3,10 @@ import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useStore } from '../../store/useStore';
-import AnimatedTimerRing from '../../components/AnimatedTimerRing';
-import TreeAnimation from '../../components/TreeAnimation';
-import AnimatedButton from '../../components/AnimatedButton';
-import CelebrationModal from '../../components/CelebrationModal';
-import FloatingLeaf from '../../components/FloatingLeaf';
+import SimpleTimerRing from '../../components/SimpleTimerRing';
+import SimpleTree from '../../components/SimpleTree';
+import SimpleButton from '../../components/SimpleButton';
+import SimpleCelebration from '../../components/SimpleCelebration';
 import { colors, typography, spacing } from '../../utils/designSystem';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -30,12 +29,9 @@ export default function TimerScreen() {
     leveledUp: false,
     newLevel: 1,
   });
-  const [leaves, setLeaves] = useState<number[]>([]);
-  const [leafCounter, setLeafCounter] = useState(0);
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const hasCompletedRef = useRef(false);
-  const lastLeafTimeRef = useRef(0);
 
   useEffect(() => {
     loadLocalData();
@@ -60,17 +56,6 @@ export default function TimerScreen() {
   }, [timerState.isRunning, timerState.isPaused]);
 
   useEffect(() => {
-    if (timerState.isRunning && !timerState.isPaused) {
-      const elapsed = timerState.duration - timerState.timeRemaining;
-      
-      if (elapsed > 0 && elapsed % 300 === 0 && elapsed !== lastLeafTimeRef.current) {
-        lastLeafTimeRef.current = elapsed;
-        triggerLeaf();
-      }
-    }
-  }, [timerState.timeRemaining]);
-
-  useEffect(() => {
     if (timerState.timeRemaining === 0 && timerState.isRunning && !hasCompletedRef.current) {
       hasCompletedRef.current = true;
       handleTimerComplete();
@@ -78,11 +63,6 @@ export default function TimerScreen() {
       hasCompletedRef.current = false;
     }
   }, [timerState.timeRemaining, timerState.isRunning]);
-
-  const triggerLeaf = () => {
-    setLeaves((prev) => [...prev, leafCounter]);
-    setLeafCounter((prev) => prev + 1);
-  };
 
   const handleTimerComplete = async () => {
     const durationMinutes = Math.floor(timerState.duration / 60);
@@ -108,8 +88,6 @@ export default function TimerScreen() {
 
   const handleReset = () => {
     resetTimer();
-    setLeaves([]);
-    lastLeafTimeRef.current = 0;
   };
 
   const formatTime = (seconds: number): string => {
@@ -143,9 +121,9 @@ export default function TimerScreen() {
 
         <View style={styles.timerSection}>
           <View style={styles.ringContainer}>
-            <AnimatedTimerRing
+            <SimpleTimerRing
               progress={timerProgress}
-              size={300}
+              size={280}
               strokeWidth={12}
               isPulsing={isPulsing}
             />
@@ -159,15 +137,14 @@ export default function TimerScreen() {
         </View>
 
         <View style={styles.treeSection}>
-          <TreeAnimation
+          <SimpleTree
             stage={treeStage}
-            progress={timerProgress}
             size={200}
           />
         </View>
 
         <View style={styles.controlsSection}>
-          <AnimatedButton
+          <SimpleButton
             onPress={handleStartPause}
             title={timerState.isRunning && !timerState.isPaused ? 'Pause' : 'Start'}
             variant="primary"
@@ -175,7 +152,7 @@ export default function TimerScreen() {
           />
           
           {timerState.isRunning && (
-            <AnimatedButton
+            <SimpleButton
               onPress={handleReset}
               title="Reset"
               variant="secondary"
@@ -198,23 +175,10 @@ export default function TimerScreen() {
           </View>
         </View>
 
-        {leaves.map((leafId) => (
-          <FloatingLeaf
-            key={leafId}
-            delay={0}
-            onComplete={() => {
-              setLeaves((prev) => prev.filter((id) => id !== leafId));
-            }}
-          />
-        ))}
-
-        <CelebrationModal
+        <SimpleCelebration
           visible={showCelebration}
           xpEarned={celebrationData.xpEarned}
           currentLevel={celebrationData.newLevel}
-          currentXP={(progress?.totalXP || 0) % 100}
-          maxXP={100}
-          treeStage={Math.min(4, Math.floor((progress?.currentLevel || 1) / 3))}
           leveledUp={celebrationData.leveledUp}
           onDismiss={() => setShowCelebration(false)}
         />
