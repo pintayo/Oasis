@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '../../store/useStore';
@@ -11,6 +11,7 @@ import { DEV_MODE, DEV_XP_PER_SECOND } from '../../utils/devConfig';
 
 export default function SettingsScreen() {
   const { progress, selectedTheme, setSelectedTheme, updateTimerState, timerState, loadLocalData, darkModePreference, setDarkModePreference } = useStore();
+  const systemColorScheme = useColorScheme();
   const isDark = useDarkMode();
   const colors = getColors(isDark);
   const theme = getThemeById(selectedTheme);
@@ -57,6 +58,11 @@ export default function SettingsScreen() {
           <Text style={[styles.subtitle, { color: isDark ? 'rgba(255, 255, 255, 0.6)' : '#666' }]}>
             Choose your preferred theme
           </Text>
+          {darkModePreference === 'system' && (
+            <Text style={[styles.systemHint, { color: isDark ? 'rgba(255, 255, 255, 0.5)' : '#999' }]}>
+              Following device: {systemColorScheme === 'dark' ? 'Dark' : 'Light'} mode
+            </Text>
+          )}
           
           <View style={styles.darkModeOptions}>
             {[
@@ -422,5 +428,10 @@ const styles = StyleSheet.create({
   darkModeLabel: {
     fontSize: 14,
     fontWeight: '600',
+  },
+  systemHint: {
+    fontSize: 12,
+    marginTop: 8,
+    fontStyle: 'italic',
   },
 });
