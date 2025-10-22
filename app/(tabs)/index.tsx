@@ -281,7 +281,7 @@ export default function TimerScreen() {
           <View style={styles.xpBarHeader}>
             <Text style={[styles.xpText, { color: colors.text }]}>{currentXPInLevel} / 100 XP</Text>
           </View>
-          <View style={styles.xpBarBg}>
+          <View style={[styles.xpBarBg, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.bg }]}>
             <LinearGradient
               colors={colors.gradient.levelBar}
               start={{ x: 0, y: 0 }}
@@ -321,13 +321,10 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...typography.headline,
-    color: colors.text,
     fontWeight: '600',
   },
   levelBadge: {
     ...typography.body,
-    color: colors.text,
-    opacity: 0.7,
     marginTop: 2,
   },
   timerSection: {
@@ -348,13 +345,10 @@ const styles = StyleSheet.create({
   timerText: {
     ...typography.display,
     fontSize: 52,
-    color: colors.text,
     fontWeight: '700',
   },
   timerLabel: {
     ...typography.body,
-    color: colors.text,
-    opacity: 0.6,
     marginTop: spacing.sm,
   },
   treeSection: {
@@ -384,12 +378,10 @@ const styles = StyleSheet.create({
   },
   xpText: {
     ...typography.body,
-    color: colors.text,
     fontWeight: '600',
   },
   xpBarBg: {
     height: 10,
-    backgroundColor: colors.bg,
     borderRadius: 5,
     overflow: 'hidden',
   },
@@ -413,7 +405,6 @@ const styles = StyleSheet.create({
   },
   focusModeToggleText: {
     ...typography.caption,
-    color: colors.text,
     fontWeight: '600',
   },
   focusModeContainer: {
