@@ -6,9 +6,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useStore } from '../../store/useStore';
 import { getThemeById } from '../../utils/themes';
 import { getXPProgressInCurrentLevel } from '../../utils/xpSystem';
+import { useDarkMode } from '../../utils/useDarkMode';
+import { getColors } from '../../utils/designSystem';
 
 export default function ProgressScreen() {
   const { user, progress, selectedTheme, loadLocalData } = useStore();
+  const isDark = useDarkMode();
+  const colors = getColors(isDark);
   const theme = getThemeById(selectedTheme);
 
   useEffect(() => {
@@ -17,8 +21,8 @@ export default function ProgressScreen() {
 
   if (!progress || !user) {
     return (
-      <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-        <Text style={styles.loadingText}>Loading...</Text>
+      <SafeAreaView style={[styles.container, { backgroundColor: isDark ? colors.bg : theme.colors.background }]}>
+        <Text style={[styles.loadingText, { color: colors.text }]}>Loading...</Text>
       </SafeAreaView>
     );
   }
@@ -26,16 +30,22 @@ export default function ProgressScreen() {
   const xpProgress = getXPProgressInCurrentLevel(progress.totalXP);
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={[styles.title, { color: theme.colors.accent }]}>Your Progress</Text>
+    <LinearGradient
+      colors={colors.gradient.background}
+      style={styles.container}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+    >
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          <Text style={[styles.title, { color: colors.text }]}>Your Progress</Text>
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
+          <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
           <View style={styles.levelHeader}>
-            <Ionicons name="trophy" size={40} color={theme.colors.primary} />
+            <Ionicons name="trophy" size={40} color={colors.primary} />
             <View style={styles.levelInfo}>
-              <Text style={[styles.levelLabel, { color: theme.colors.accent }]}>Current Level</Text>
-              <Text style={[styles.levelNumber, { color: theme.colors.primary }]}>
+              <Text style={[styles.levelLabel, { color: colors.text }]}>Current Level</Text>
+              <Text style={[styles.levelNumber, { color: colors.primary }]}>
                 {progress.currentLevel}
               </Text>
             </View>
@@ -43,18 +53,18 @@ export default function ProgressScreen() {
 
           <View style={styles.xpContainer}>
             <View style={styles.xpHeader}>
-              <Text style={[styles.xpLabel, { color: theme.colors.accent }]}>XP Progress</Text>
-              <Text style={[styles.xpText, { color: theme.colors.primary }]}>
+              <Text style={[styles.xpLabel, { color: colors.text }]}>XP Progress</Text>
+              <Text style={[styles.xpText, { color: colors.primary }]}>
                 {xpProgress.currentLevelXP} / {xpProgress.nextLevelXP}
               </Text>
             </View>
-            <View style={[styles.xpBarContainer, { backgroundColor: theme.colors.background }]}>
+            <View style={[styles.xpBarContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : theme.colors.background }]}>
               <View 
                 style={[
                   styles.xpBar, 
                   { 
                     width: `${xpProgress.progress * 100}%`,
-                    backgroundColor: theme.colors.primary,
+                    backgroundColor: colors.primary,
                   }
                 ]} 
               />
@@ -62,35 +72,38 @@ export default function ProgressScreen() {
           </View>
         </View>
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
           <View style={styles.statRow}>
             <View style={styles.statItem}>
               <Ionicons name="flame" size={32} color="#FF6B6B" />
-              <Text style={styles.statValue}>{user.currentStreak}</Text>
-              <Text style={styles.statLabel}>Day Streak</Text>
+              <Text style={[styles.statValue, { color: colors.text }]}>{user.currentStreak}</Text>
+              <Text style={[styles.statLabel, { color: colors.text, opacity: 0.6 }]}>Day Streak</Text>
             </View>
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E0E0E0' }]} />
             <View style={styles.statItem}>
               <Ionicons name="ribbon" size={32} color="#FFD93D" />
-              <Text style={styles.statValue}>{user.longestStreak}</Text>
-              <Text style={styles.statLabel}>Best Streak</Text>
+              <Text style={[styles.statValue, { color: colors.text }]}>{user.longestStreak}</Text>
+              <Text style={[styles.statLabel, { color: colors.text, opacity: 0.6 }]}>Best Streak</Text>
             </View>
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E0E0E0' }]} />
             <View style={styles.statItem}>
-              <Ionicons name="star" size={32} color={theme.colors.primary} />
-              <Text style={styles.statValue}>{progress.totalXP}</Text>
-              <Text style={styles.statLabel}>Total XP</Text>
+              <Ionicons name="star" size={32} color={colors.primary} />
+              <Text style={[styles.statValue, { color: colors.text }]}>{progress.totalXP}</Text>
+              <Text style={[styles.statLabel, { color: colors.text, opacity: 0.6 }]}>Total XP</Text>
             </View>
           </View>
         </View>
 
-        <View style={[styles.card, { backgroundColor: '#fff' }]}>
-          <Text style={[styles.cardTitle, { color: theme.colors.accent }]}>Unlocked Themes</Text>
+        <View style={[styles.card, { backgroundColor: isDark ? colors.bgAccent : '#fff' }]}>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Unlocked Themes</Text>
           <View style={styles.themesGrid}>
             {progress.unlockedThemes.map((themeId) => (
-              <View key={themeId} style={[styles.themeItem, { borderColor: theme.colors.secondary }]}>
-                <Ionicons name="color-palette" size={24} color={theme.colors.primary} />
-                <Text style={[styles.themeName, { color: theme.colors.accent }]}>
+              <View key={themeId} style={[styles.themeItem, { 
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.2)' : theme.colors.secondary,
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
+              }]}>
+                <Ionicons name="color-palette" size={24} color={colors.primary} />
+                <Text style={[styles.themeName, { color: colors.text }]}>
                   {themeId}
                 </Text>
               </View>
@@ -99,9 +112,9 @@ export default function ProgressScreen() {
         </View>
 
         {!progress.isPremium && (
-          <View style={[styles.premiumCard, { backgroundColor: theme.colors.primary }]}>
+          <View style={styles.premiumCard}>
             <LinearGradient
-              colors={[theme.colors.primary, theme.colors.accent]}
+              colors={isDark ? [colors.primary, colors.lavender] : [theme.colors.primary, theme.colors.accent]}
               style={styles.premiumGradient}
             >
               <Ionicons name="diamond" size={32} color="#fff" />
@@ -112,13 +125,17 @@ export default function ProgressScreen() {
             </LinearGradient>
           </View>
         )}
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+  },
+  safeArea: {
     flex: 1,
   },
   scrollContent: {
