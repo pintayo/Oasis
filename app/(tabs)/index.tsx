@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useKeepAwake, activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useRouter } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import { useStore } from '../../store/useStore';
 import SimpleTimerRing from '../../components/SimpleTimerRing';
 import SimpleTree from '../../components/SimpleTree';
