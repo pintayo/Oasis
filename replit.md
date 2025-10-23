@@ -45,3 +45,14 @@ Users can customize:
 - **Local Storage**: AsyncStorage for offline data persistence.
 - **Notifications**: Expo Notifications (basic setup for future reminders).
 - **UI Libraries**: React Native SVG, Expo Linear Gradient, Expo Haptics.
+
+## Recent Changes
+- **Oct 22, 2025**: **Bug Fixes + UX Enhancements** 🎯
+  - ✅ **Fixed Celebration Auto-Navigation Bug**: Celebration modal now dismisses without auto-switching to Oasis tab, stays on current tab
+  - ✅ **Timer Duration Selector on Home Screen**: Added quick-select buttons (15/25/45/60 min) to Timer tab, only shown when timer is idle
+  - ✅ **Landscape Orientation Support**: App now supports horizontal/landscape mode for Apple StandBy-style usage
+  - ✅ **Partial Session Rewards**: Stopping or resetting timer now awards XP and resources for actual time studied (minimum 1 minute)
+    - Resources scale proportionally to 25-min baseline (e.g., 10 min = 40% of base rewards)
+    - XP awards 10 per minute studied (linear scaling)
+    - Prevents farming exploits via floor rounding (very short sessions yield minimal resources)
+  - ✅ **Celebration UX Polish**: Updated hint text to "Tap to continue", fixed "FocusScape" → "Oasis" in Focus Mode
